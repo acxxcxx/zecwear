@@ -1,6 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="app_name">zecwear</string>
-  <string name="placeholder_title">Watch-only companion</string>
-  <string name="placeholder_body">Viewing-key import arrives in the next milestone. This app never holds a seed or spending key.</string>
+  <string name="app_title">zecwear (testnet)</string>
+  <string name="import_body">Paste a unified full viewing key (it starts with &quot;uviewtest&quot;). It lets this app see the account\'s incoming and outgoing transactions, but never spend. Never enter a seed phrase here.</string>
+  <string name="import_key_label">Viewing key</string>
+  <string name="import_birthday_label">Birthday height (at least %1$d)</string>
+  <string name="import_action">Import and sync</string>
+  <string name="import_busy">Importing…</string>
+  <string name="error_invalid_key">This is not a testnet unified full viewing key.</string>
+  <string name="error_invalid_birthday">Enter the block height the wallet was created at.</string>
+  <string name="error_import_failed">The key could not be imported. Check the network and try again.</string>
+  <string name="opening">Opening wallet…</string>
+  <string name="failed">Could not open the wallet (%1$s).</string>
+  <string name="sync_status">Status: %1$s, %2$d%%</string>
+  <string name="sync_heights">Scanned %1$s of %2$s</string>
+  <string name="balance_unknown">Balance not known yet.</string>
+  <string name="balance_total">%1$s TAZ</string>
+  <string name="balance_spendable">Confirmed: %1$s TAZ</string>
+  <string name="balance_pending">Pending: %1$s TAZ</string>
+  <string name="pools_title">By pool (zatoshi)</string>
+  <string name="pool_line">%1$s: %2$d</string>
 </resources>

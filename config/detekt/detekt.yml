@@ -6,6 +6,8 @@ style:
   MagicNumber:
     ignorePropertyDeclaration: true
     ignoreCompanionObjectPropertyDeclaration: true
+    ignoreAnnotated:
+      - Preview
     excludes:
       - "**/test/**"
       - "**/*.kts"

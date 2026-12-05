@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+  <!-- Talks to a lightwalletd server to follow the chain. -->
+  <uses-permission android:name="android.permission.INTERNET" />
+
   <!-- Nothing about the watched account may leave the device through backups. -->
   <application
     android:allowBackup="false"
