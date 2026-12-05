@@ -30,7 +30,9 @@ jobs:
         run: ./gradlew ktlint detektAll --console=plain
 
       - name: Build, Android lint and unit tests
-        run: ./gradlew build --console=plain
+        # The SDK's native libraries make each APK about 235 MB; packaging them
+        # needs more heap than the local default in gradle.properties.
+        run: ./gradlew build --console=plain --stacktrace -Dorg.gradle.jvmargs="-Xmx4g -Dfile.encoding=UTF-8"
 
       - name: Upload reports on failure
         if: failure()
