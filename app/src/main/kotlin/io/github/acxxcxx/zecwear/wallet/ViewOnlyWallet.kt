@@ -96,8 +96,8 @@ class ViewOnlyWallet(
         const val KEY_BIRTHDAY = "birthday"
         const val WALLET_ALIAS = "zecwear"
         const val ACCOUNT_NAME = "Watched account"
-        const val TESTNET_PORT = 9067
+        const val TESTNET_PORT = 443
         val NETWORK: ZcashNetwork = ZcashNetwork.Testnet
-        val ENDPOINT = LightWalletEndpoint("lightwalletd.testnet.electriccoin.co", TESTNET_PORT, isSecure = true)
+        val ENDPOINT = LightWalletEndpoint("testnet.zec.rocks", TESTNET_PORT, isSecure = true)
     }
 }
