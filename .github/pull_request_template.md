@@ -15,7 +15,7 @@
 - [ ] `./gradlew build ktlint detektAll` passes locally (not needed for docs-only changes)
 - [ ] Tests added or updated for code changes
 - [ ] Commits are signed off (`git commit -s`)
-- [ ] No seed, spending key or viewing key handling outside the phone's encrypted store
+- [ ] No seed or spending key, and no copy of the viewing key outside the SDK's wallet database
 - [ ] The watch payload still carries no address, memo, transaction id or key
 
 ## How was it tested?
