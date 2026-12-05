@@ -1,6 +1,7 @@
 package io.github.acxxcxx.zecwear
 
 import android.os.Bundle
+import android.text.format.DateUtils
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -25,6 +26,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
@@ -45,7 +47,7 @@ class MainActivity : ComponentActivity() {
             MaterialTheme {
                 Surface(modifier = Modifier.fillMaxSize()) {
                     val state by viewModel.state.collectAsStateWithLifecycle()
-                    WalletScreen(state = state, onImport = viewModel::import)
+                    WalletScreen(state = state, onImport = viewModel::import, onSyncNow = viewModel::syncNow)
                 }
             }
         }
@@ -56,6 +58,7 @@ class MainActivity : ComponentActivity() {
 private fun WalletScreen(
     state: UiState,
     onImport: (String, String) -> Unit,
+    onSyncNow: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -66,7 +69,7 @@ private fun WalletScreen(
         when (state) {
             is UiState.Import -> ImportForm(state, onImport)
             UiState.Opening -> Text(stringResource(R.string.opening))
-            is UiState.Watching -> Watching(state)
+            is UiState.Watching -> Watching(state, onSyncNow)
             is UiState.Failed -> Text(stringResource(R.string.failed, state.reason))
         }
     }
@@ -111,7 +114,10 @@ private fun ImportError.message(): Int =
     }
 
 @Composable
-private fun Watching(state: UiState.Watching) {
+private fun Watching(
+    state: UiState.Watching,
+    onSyncNow: () -> Unit,
+) {
     Text(stringResource(R.string.sync_status, state.status, state.percent))
     LinearProgressIndicator(progress = { state.percent / 100f }, modifier = Modifier.fillMaxWidth())
     Text(
@@ -121,7 +127,19 @@ private fun Watching(state: UiState.Watching) {
             state.networkHeight?.toString() ?: "-",
         ),
     )
+    LastSynced(state.lastSyncedAtMillis)
+    Button(onClick = onSyncNow) { Text(stringResource(R.string.sync_now)) }
     state.balance?.let { BalanceDetails(it) } ?: Text(stringResource(R.string.balance_unknown))
+}
+
+@Composable
+private fun LastSynced(millis: Long?) {
+    val context = LocalContext.current
+    val text =
+        millis?.let {
+            DateUtils.formatDateTime(context, it, DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_TIME)
+        } ?: stringResource(R.string.last_sync_never)
+    Text(stringResource(R.string.last_sync, text))
 }
 
 @Composable
@@ -154,6 +172,7 @@ private fun WatchingPreview() {
                     BalanceView(Zatoshi(1_320_000), Zatoshi.ZERO, pools),
                 ),
             onImport = { _, _ -> },
+            onSyncNow = {},
         )
     }
 }

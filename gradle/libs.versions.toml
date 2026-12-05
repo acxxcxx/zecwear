@@ -12,6 +12,7 @@ junit = "4.13.2"
 zcash-sdk = "6.0.0"
 lifecycle = "2.10.0"
 desugar = "2.1.5"
+work = "2.12.0"
 
 [libraries]
 androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "core-ktx" }
@@ -23,6 +24,7 @@ wear-compose-material3 = { module = "androidx.wear.compose:compose-material3", v
 zcash-android-sdk = { module = "com.zodl.android:zcash-android-sdk", version.ref = "zcash-sdk" }
 lifecycle-viewmodel-compose = { module = "androidx.lifecycle:lifecycle-viewmodel-compose", version.ref = "lifecycle" }
 lifecycle-runtime-compose = { module = "androidx.lifecycle:lifecycle-runtime-compose", version.ref = "lifecycle" }
+work-runtime-ktx = { module = "androidx.work:work-runtime-ktx", version.ref = "work" }
 desugar-jdk-libs = { module = "com.android.tools:desugar_jdk_libs", version.ref = "desugar" }
 ktlint-cli = { module = "com.pinterest.ktlint:ktlint-cli", version.ref = "ktlint" }
 junit = { module = "junit:junit", version.ref = "junit" }

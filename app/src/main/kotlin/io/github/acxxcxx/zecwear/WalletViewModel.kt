@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import cash.z.ecc.android.sdk.CloseableSynchronizer
+import io.github.acxxcxx.zecwear.sync.SyncWorker
 import io.github.acxxcxx.zecwear.wallet.BalanceView
 import io.github.acxxcxx.zecwear.wallet.ViewOnlyWallet
 import io.github.acxxcxx.zecwear.wallet.toBalanceView
@@ -35,6 +36,7 @@ sealed interface UiState {
         val scannedHeight: Long?,
         val networkHeight: Long?,
         val balance: BalanceView?,
+        val lastSyncedAtMillis: Long? = null,
     ) : UiState
 
     /** Opening or syncing failed. Carries only the error type, never key material. */
@@ -48,7 +50,7 @@ enum class ImportError { INVALID_KEY, INVALID_BIRTHDAY, IMPORT_FAILED }
 class WalletViewModel(
     app: Application,
 ) : AndroidViewModel(app) {
-    private val wallet = ViewOnlyWallet(app)
+    private val wallet = ViewOnlyWallet.get(app)
     private val synchronizer = MutableStateFlow<CloseableSynchronizer?>(null)
     private val fallback =
         MutableStateFlow<UiState>(
@@ -63,9 +65,10 @@ class WalletViewModel(
 
     init {
         if (wallet.isImported) {
+            SyncWorker.schedule(app)
             viewModelScope.launch {
                 wallet
-                    .runCatching { reopen() }
+                    .runCatching { acquire() }
                     .onSuccess { synchronizer.value = it }
                     .onFailure { fallback.value = UiState.Failed(it.javaClass.simpleName) }
             }
@@ -91,14 +94,24 @@ class WalletViewModel(
                 return@launch
             }
             wallet
-                .runCatching { importAndOpen(key, birthday) }
-                .onSuccess { synchronizer.value = it }
-                .onFailure { fallback.value = form.copy(error = ImportError.IMPORT_FAILED) }
+                .runCatching {
+                    import(key, birthday)
+                    acquire()
+                }.onSuccess {
+                    synchronizer.value = it
+                    SyncWorker.schedule(getApplication())
+                }.onFailure { fallback.value = form.copy(error = ImportError.IMPORT_FAILED) }
         }
     }
 
+    /** Asks the background sync to run now; it shares the synchronizer this screen holds. */
+    fun syncNow() {
+        SyncWorker.syncNow(getApplication())
+    }
+
     override fun onCleared() {
-        synchronizer.value?.close()
+        // viewModelScope is already cancelled here, so release outside it.
+        if (synchronizer.value != null) wallet.releaseInBackground()
         super.onCleared()
     }
 
@@ -117,6 +130,8 @@ class WalletViewModel(
                 networkHeight = network?.value,
                 balance = balances?.values?.firstOrNull()?.toBalanceView(),
             )
+        }.combine(wallet.lastSyncedAtMillis) { watching, lastSynced ->
+            watching.copy(lastSyncedAtMillis = lastSynced)
         }
 
     private companion object {
