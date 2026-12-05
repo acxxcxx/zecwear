@@ -1,0 +1,14 @@
+naming:
+  FunctionNaming:
+    ignoreAnnotated:
+      - Composable
+style:
+  MagicNumber:
+    ignorePropertyDeclaration: true
+    ignoreCompanionObjectPropertyDeclaration: true
+    excludes:
+      - "**/test/**"
+      - "**/*.kts"
+  UnusedPrivateMember:
+    ignoreAnnotated:
+      - Preview

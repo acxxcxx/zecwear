@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">zecwear</string>
+  <string name="placeholder_title">Watch-only companion</string>
+  <string name="placeholder_body">Viewing-key import arrives in the next milestone. This app never holds a seed or spending key.</string>
+</resources>

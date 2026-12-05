@@ -1,0 +1,24 @@
+# Gradle / build
+.gradle/
+build/
+.kotlin/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Local configuration
+local.properties
+.idea/
+*.iml
+.DS_Store
+
+# Signing material and release artifacts
+*.jks
+*.keystore
+signing.properties
+*.apk
+*.aab
+
+# JVM crash logs
+hs_err_pid*.log
+replay_pid*.log
