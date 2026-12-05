@@ -32,6 +32,8 @@ android {
     lint {
         warningsAsErrors = true
         abortOnError = true
+        // targetSdk stays at 36 until the Zcash SDK and AGP support API 37.
+        disable += "OldTargetApi"
     }
 
     buildFeatures {
