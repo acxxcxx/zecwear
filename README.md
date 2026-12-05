@@ -9,14 +9,16 @@ a small summary to the watch: a Tile, a watch-face Complication and a
 notification when ZEC arrives.
 
 > **Status: early prototype (v0.1, testnet only).** Nothing here is ready
-> for real funds. The project currently contains the build skeleton and
-> shared data model; wallet sync lands in the next milestone.
+> for real funds. The phone app imports a UFVK and syncs it on testnet,
+> on screen and in the background. The watch side is not written yet.
 
 ## Why view-only
 
 - No seed phrase and no spending key ever exist in this app.
-- The UFVK stays on the phone, encrypted with Android Keystore. It is
-  never sent to the watch, written to logs, or included in backups.
+- The UFVK stays on the phone, inside the Zcash SDK's wallet database in
+  the app's private storage. zecwear keeps no other copy. It is never
+  sent to the watch, written to logs, or included in backups. See the
+  [threat model](docs/threat-model.md).
 - The watch only receives a summary: balances in zatoshi, sync height,
   and up to five recent transactions (direction, amount, block height).
   No addresses, memos, transaction ids or keys.
@@ -30,7 +32,7 @@ transactions of the account. Treat it as sensitive.
 | Module | Purpose |
 |---|---|
 | `:shared` | Plain Kotlin data model and Data Layer protocol. No Zcash SDK. |
-| `:app` | Phone app: UFVK import, view-only sync, encrypted storage, sender. |
+| `:app` | Phone app: UFVK import, view-only sync, background sync, sender. |
 | `:wear` | Watch app: Tile, Complication, notifications, receiver. No Zcash SDK. |
 
 Phone and watch apps share the application id `io.github.acxxcxx.zecwear`
@@ -49,8 +51,8 @@ Requirements: JDK 17 and the Android SDK (platform 36).
 ## Roadmap
 
 1. Repository skeleton and shared model ✔
-2. View-only sync on the phone (testnet), checked against the source wallet
-3. Background sync and encrypted key storage
+2. View-only sync on the phone (testnet), checked against the source wallet ✔
+3. Background sync and key storage review
 4. Phone to watch protocol over the Wearable Data Layer
 5. Tile, Complication and incoming-payment notifications
 6. Privacy settings, hardening and a first public testnet build

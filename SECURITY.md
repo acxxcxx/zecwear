@@ -24,7 +24,8 @@ unless you prefer otherwise.
 
 - The viewing key leaving the phone (to the watch, logs, backups,
   crash reports, other apps or the network other than lightwalletd).
-- Weak or bypassable encryption of the stored key.
+- The stored viewing key being readable from outside the app's private
+  storage (backups, exported files, other apps).
 - The watch payload exposing addresses, memos, transaction ids or keys.
 - Data shown on the watch while privacy mode is on.
 - Exported components or intents that leak wallet data.
