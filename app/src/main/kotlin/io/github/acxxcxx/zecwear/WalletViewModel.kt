@@ -38,6 +38,7 @@ sealed interface UiState {
         val networkHeight: Long?,
         val balance: BalanceView?,
         val lastSyncedAtMillis: Long? = null,
+        val server: String = "",
     ) : UiState
 
     /** Opening or syncing failed. Carries only the error type, never key material. */
@@ -138,7 +139,7 @@ class WalletViewModel(
                 balance = balances?.values?.firstOrNull()?.toBalanceView(),
             )
         }.combine(wallet.lastSyncedAtMillis) { watching, lastSynced ->
-            watching.copy(lastSyncedAtMillis = lastSynced)
+            watching.copy(lastSyncedAtMillis = lastSynced, server = wallet.server)
         }
 
     private companion object {

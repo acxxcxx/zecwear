@@ -10,9 +10,27 @@ notification when ZEC arrives.
 
 > **Status: early prototype (v0.1, testnet only).** Nothing here is ready
 > for real funds. The phone app imports a UFVK and syncs it on testnet,
-> on screen and in the background, and sends a summary to a simple watch
-> screen with a refresh button. Tile, Complication and notifications are
-> not written yet.
+> on screen and in the background, and sends a summary to a watch screen
+> with a hidden-by-default balance, the age of the data, a refresh button
+> and a few colour themes. Tile, Complication and notifications are not
+> written yet.
+
+## Screenshots
+
+Watch app on the Wear OS emulator, testnet wallet:
+
+<p>
+  <img src="docs/images/watch-hidden.png" width="180" alt="Watch screen with the balance hidden: Tap to show balance, Updated 1 min ago, Synced at block 4702046, Refresh button">
+  <img src="docs/images/watch-balance.png" width="180" alt="Watch screen after a tap: Spendable 0.0132 TAZ, Updated 1 min ago, Synced at block 4702046">
+  <img src="docs/images/watch-theme-shielded.png" width="180" alt="The same screen in the Shielded theme, dark blue with a teal button">
+  <img src="docs/images/watch-theme-paper.png" width="180" alt="The same screen in the Paper theme, light cream with a dark button">
+</p>
+
+- The balance stays hidden until you tap the screen.
+- After a tap you see the spendable balance, how old the data is, and the
+  block the phone has synced to. Refresh asks the phone to sync now.
+- Data older than two hours is marked "Out of date".
+- Tap the theme name to switch between colour themes.
 
 ## Why view-only
 

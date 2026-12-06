@@ -36,12 +36,19 @@ class SummaryPublisher private constructor(
     private var lastContent: WalletSummary? = null
     private var lastSentAtSec = 0L
 
-    /** Sends [summary] unless it repeats the last one. Returns true if it was handed to Play services. */
-    suspend fun publish(summary: WalletSummary): Boolean =
+    /**
+     * Sends [summary] unless it repeats the last one. With [force], as after a refresh the user
+     * asked for, it is sent anyway so the watch learns that its data is current.
+     * Returns true if it was handed to Play services.
+     */
+    suspend fun publish(
+        summary: WalletSummary,
+        force: Boolean = false,
+    ): Boolean =
         lock.withLock {
             val content = summary.copy(syncHeight = 0L, networkHeight = 0L, updatedAtEpochSec = 0L)
             val fresh = summary.updatedAtEpochSec - lastSentAtSec < RESEND_AFTER_SEC
-            if (content == lastContent && fresh) return@withLock false
+            if (!force && content == lastContent && fresh) return@withLock false
             val request =
                 PutDataRequest
                     .create(DataLayerPaths.SUMMARY)
