@@ -6,13 +6,40 @@ uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.0-alpha.1] - 2026-12-06
+
+First testnet preview. Not for real funds: the app only works on the
+Zcash testnet (TAZ).
+
 ### Added
 
-- Gradle project with `:shared`, `:app` (phone) and `:wear` (watch)
-  modules.
-- `Zatoshi` amount type and `WalletSummary` watch payload model with
-  unit tests.
-- Repository hygiene test that rejects local paths and personal email
-  addresses in tracked files.
-- Backup and device-transfer exclusion rules for both apps.
-- Build, lint, ktlint and detekt checks; contributor documentation.
+- Phone app: import a unified full viewing key (testnet) and sync it in
+  view-only mode with the Zcash Android SDK. No seed phrase or spending
+  key is ever asked for or stored.
+- Background sync every 30 minutes with WorkManager, plus "Sync now".
+- The phone shows the balance (spendable and pending, and by pool), sync
+  progress and the lightwalletd server it uses.
+- A roadmap list in the phone app. Tapping a feature explains it; none of
+  them is available yet.
+- Phone to watch summary over the Wearable Data Layer: balances, sync
+  height and up to five recent transactions (direction, amount, block
+  height). No addresses, memos, transaction ids or keys.
+- Watch app: balance hidden until tapped, "Spendable" label, how old the
+  data is with an "Out of date" warning after two hours, a refresh
+  button that asks the phone to sync, and four colour themes.
+- Separate phone APKs for arm64-v8a and x86_64.
+- Repository hygiene test, backup and device-transfer exclusion rules,
+  ktlint, detekt and Android lint in CI.
+
+### Known limitations
+
+- No Tile, watch-face complication or notifications yet.
+- Only a full viewing key can be imported: the SDK has no import for an
+  incoming viewing key. A full viewing key also reveals outgoing
+  transactions.
+- The server is fixed to the testnet server; it cannot be changed yet.
+- Periodic background work can stay marked as running after Android kills
+  the app, until the app is opened again.
+
+[Unreleased]: https://github.com/acxxcxx/zecwear/compare/v0.1.0-alpha.1...HEAD
+[0.1.0-alpha.1]: https://github.com/acxxcxx/zecwear/releases/tag/v0.1.0-alpha.1
