@@ -13,6 +13,7 @@ zcash-sdk = "6.0.0"
 lifecycle = "2.10.0"
 desugar = "2.1.5"
 work = "2.12.0"
+play-services-wearable = "20.0.1"
 
 [libraries]
 androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "core-ktx" }
@@ -25,6 +26,7 @@ zcash-android-sdk = { module = "com.zodl.android:zcash-android-sdk", version.ref
 lifecycle-viewmodel-compose = { module = "androidx.lifecycle:lifecycle-viewmodel-compose", version.ref = "lifecycle" }
 lifecycle-runtime-compose = { module = "androidx.lifecycle:lifecycle-runtime-compose", version.ref = "lifecycle" }
 work-runtime-ktx = { module = "androidx.work:work-runtime-ktx", version.ref = "work" }
+play-services-wearable = { module = "com.google.android.gms:play-services-wearable", version.ref = "play-services-wearable" }
 desugar-jdk-libs = { module = "com.android.tools:desugar_jdk_libs", version.ref = "desugar" }
 ktlint-cli = { module = "com.pinterest.ktlint:ktlint-cli", version.ref = "ktlint" }
 junit = { module = "junit:junit", version.ref = "junit" }

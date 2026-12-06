@@ -13,12 +13,16 @@ import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import io.github.acxxcxx.zecwear.wallet.ViewOnlyWallet
 import io.github.acxxcxx.zecwear.wallet.awaitSynced
+import io.github.acxxcxx.zecwear.watch.SummaryPublisher
+import io.github.acxxcxx.zecwear.watch.nowEpochSec
+import io.github.acxxcxx.zecwear.watch.watchSummary
 import kotlinx.coroutines.withTimeoutOrNull
 import java.util.concurrent.TimeUnit
 import kotlin.time.Duration.Companion.minutes
 
 /**
- * Brings the watched account up to the chain tip, then lets the synchronizer close again.
+ * Brings the watched account up to the chain tip, hands the new summary to the watch, then lets
+ * the synchronizer close again.
  *
  * Scanned blocks are kept in the SDK database, so a run that times out is not wasted: the next
  * run continues where it stopped.
@@ -32,7 +36,13 @@ class SyncWorker(
         if (!wallet.isImported) return Result.success()
         val reachedTip =
             wallet.use { synchronizer ->
-                withTimeoutOrNull(RUN_TIMEOUT) { synchronizer.awaitSynced() } != null
+                val synced = withTimeoutOrNull(RUN_TIMEOUT) { synchronizer.awaitSynced() } != null
+                if (synced) {
+                    synchronizer
+                        .watchSummary(nowEpochSec())
+                        ?.let { SummaryPublisher.get(applicationContext).publish(it) }
+                }
+                synced
             }
         return if (reachedTip) {
             wallet.recordSynced(System.currentTimeMillis())

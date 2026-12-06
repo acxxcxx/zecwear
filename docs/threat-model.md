@@ -1,8 +1,8 @@
 # Threat model
 
-This document grows with the project. It currently covers how the phone
-app stores the viewing key. The watch side and the Data Layer protocol
-are added when they are built.
+This document grows with the project. It covers how the phone app
+stores the viewing key, background sync, and what the phone shares with
+the watch over the Wearable Data Layer.
 
 ## Assets
 
@@ -10,6 +10,7 @@ are added when they are built.
 |---|---|
 | Unified full viewing key (UFVK) | Reveals every incoming and outgoing transaction of the account, with amounts and memos. It cannot spend. |
 | Synced wallet data | Balances and transaction history derived from the UFVK. |
+| Watch summary | Balances, sync heights and up to five recent transactions, copied to the watch. |
 
 zecwear never handles a seed phrase or a spending key.
 
@@ -50,3 +51,36 @@ A WorkManager job syncs the account every 30 minutes while the device
 is online and the battery is not low. It uses the same synchronizer as
 the phone screen and sends nothing except the normal lightwalletd
 requests.
+
+## Phone to watch (Data Layer)
+
+The phone publishes one Data Layer item, `/zecwear/v1/summary`, after a
+sync reaches the chain tip. Its content is fixed by a versioned binary
+codec in `:shared` and holds only:
+
+- network, spendable and pending balance in zatoshi;
+- scanned height, chain tip height and the time of the snapshot;
+- up to five recent transactions: direction, amount, mined height.
+
+No key, address, memo or transaction id can be encoded; a unit test
+checks the exact payload size so a new field cannot slip in unnoticed.
+
+Where the summary is kept:
+
+- Google Play services stores the item on the phone and on the watch
+  and delivers it only to the app with the same application id and
+  signing key on paired devices.
+- The watch app caches the last summary in its no-backup storage and
+  shows the balance only after a tap.
+
+The watch can send `/zecwear/v1/refresh` with an empty body. The phone
+answers by asking for one background sync; repeated requests collapse
+into the single pending one.
+
+**Remaining risks:**
+
+| Risk | Status |
+|---|---|
+| Anyone who unlocks the watch can tap to see the balance. | Accepted for v0.1. Watch screen lock is the user's control. |
+| Play services keeps a copy of the summary outside zecwear's storage. | Accepted; it holds no key, address, memo or transaction id. |
+| A summary from an older or newer app version. | Rejected by the codec; the watch keeps its last good summary. |

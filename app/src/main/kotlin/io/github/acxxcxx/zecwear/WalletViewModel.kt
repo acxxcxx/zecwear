@@ -8,6 +8,7 @@ import io.github.acxxcxx.zecwear.sync.SyncWorker
 import io.github.acxxcxx.zecwear.wallet.BalanceView
 import io.github.acxxcxx.zecwear.wallet.ViewOnlyWallet
 import io.github.acxxcxx.zecwear.wallet.toBalanceView
+import io.github.acxxcxx.zecwear.watch.SummaryPublisher
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -69,7 +70,7 @@ class WalletViewModel(
             viewModelScope.launch {
                 wallet
                     .runCatching { acquire() }
-                    .onSuccess { synchronizer.value = it }
+                    .onSuccess(::hold)
                     .onFailure { fallback.value = UiState.Failed(it.javaClass.simpleName) }
             }
         }
@@ -98,7 +99,7 @@ class WalletViewModel(
                     import(key, birthday)
                     acquire()
                 }.onSuccess {
-                    synchronizer.value = it
+                    hold(it)
                     SyncWorker.schedule(getApplication())
                 }.onFailure { fallback.value = form.copy(error = ImportError.IMPORT_FAILED) }
         }
@@ -113,6 +114,12 @@ class WalletViewModel(
         // viewModelScope is already cancelled here, so release outside it.
         if (synchronizer.value != null) wallet.releaseInBackground()
         super.onCleared()
+    }
+
+    /** Shows [sync] on screen and keeps the watch up to date while this screen holds it. */
+    private fun hold(sync: CloseableSynchronizer) {
+        synchronizer.value = sync
+        viewModelScope.launch { SummaryPublisher.get(getApplication()).publishWhileSynced(sync) }
     }
 
     private fun watch(sync: CloseableSynchronizer) =

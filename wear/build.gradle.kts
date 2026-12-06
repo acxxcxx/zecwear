@@ -51,6 +51,7 @@ dependencies {
     implementation(libs.androidx.activity.compose)
     implementation(libs.compose.ui)
     implementation(libs.wear.compose.material3)
+    implementation(libs.play.services.wearable)
 
     testImplementation(libs.junit)
 }

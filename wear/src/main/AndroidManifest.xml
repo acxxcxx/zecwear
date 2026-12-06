@@ -17,6 +17,19 @@
       android:name="com.google.android.wearable.standalone"
       android:value="false" />
 
+    <!-- Play services delivers the phone's summary here; exported so Play services can bind to it. -->
+    <service
+      android:name=".SummaryListenerService"
+      android:exported="true">
+      <intent-filter>
+        <action android:name="com.google.android.gms.wearable.DATA_CHANGED" />
+        <data
+          android:host="*"
+          android:path="/zecwear/v1/summary"
+          android:scheme="wear" />
+      </intent-filter>
+    </service>
+
     <activity
       android:name=".WearActivity"
       android:taskAffinity=""
