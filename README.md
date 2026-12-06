@@ -15,6 +15,23 @@ notification when ZEC arrives.
 > and a few colour themes. Tile, Complication and notifications are not
 > written yet.
 
+## Try it
+
+The first testnet pre-release is
+[**v0.1.0-alpha.1**](https://github.com/acxxcxx/zecwear/releases/tag/v0.1.0-alpha.1).
+The release page has the phone and watch APKs, install steps and
+SHA-256 checksums. Both APKs are signed with the same key and built by
+the [release workflow](.github/workflows/release.yml), which also adds
+build provenance; to check a download:
+
+```bash
+sha256sum -c SHA256SUMS.txt
+gh attestation verify zecwear-watch-0.1.0-alpha.1.apk --repo acxxcxx/zecwear
+```
+
+Testnet only (TAZ). Bug reports and feedback are welcome in the
+[issues](https://github.com/acxxcxx/zecwear/issues).
+
 ## Screenshots
 
 Watch app on the Wear OS emulator, testnet wallet:
@@ -75,7 +92,8 @@ Requirements: JDK 17 and the Android SDK (platform 36).
 3. Background sync and key storage review ✔
 4. Phone to watch protocol over the Wearable Data Layer ✔
 5. Tile, Complication and incoming-payment notifications
-6. Privacy settings, hardening and a first public testnet build
+6. First public testnet build ([v0.1.0-alpha.1](https://github.com/acxxcxx/zecwear/releases/tag/v0.1.0-alpha.1)) ✔
+7. Privacy settings and hardening
 
 ## Contributing
 
