@@ -30,6 +30,9 @@ Zcash testnet (TAZ).
 - Separate phone APKs for arm64-v8a and x86_64.
 - Repository hygiene test, backup and device-transfer exclusion rules,
   ktlint, detekt and Android lint in CI.
+- Release workflow: a version tag builds and signs the APKs, checks the
+  signing certificate, writes SHA-256 checksums, adds build provenance
+  attestations and drafts the GitHub release.
 
 ### Known limitations
 
