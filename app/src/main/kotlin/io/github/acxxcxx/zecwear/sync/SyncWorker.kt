@@ -11,6 +11,7 @@ import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
+import androidx.work.workDataOf
 import io.github.acxxcxx.zecwear.wallet.ViewOnlyWallet
 import io.github.acxxcxx.zecwear.wallet.awaitSynced
 import io.github.acxxcxx.zecwear.watch.SummaryPublisher
@@ -40,7 +41,7 @@ class SyncWorker(
                 if (synced) {
                     synchronizer
                         .watchSummary(nowEpochSec())
-                        ?.let { SummaryPublisher.get(applicationContext).publish(it) }
+                        ?.let { SummaryPublisher.get(applicationContext).publish(it, force = isUserRequest) }
                 }
                 synced
             }
@@ -52,7 +53,12 @@ class SyncWorker(
         }
     }
 
+    /** True for a sync the user asked for, from the phone screen or the watch. */
+    private val isUserRequest: Boolean get() = inputData.getBoolean(KEY_USER_REQUEST, false)
+
     companion object {
+        private const val KEY_USER_REQUEST = "user_request"
+
         /** WorkManager stops a worker after 10 minutes; finish before that. */
         private val RUN_TIMEOUT = 9.minutes
         private const val PERIODIC_NAME = "zecwear-sync"
@@ -79,10 +85,14 @@ class SyncWorker(
                 .enqueueUniquePeriodicWork(PERIODIC_NAME, ExistingPeriodicWorkPolicy.KEEP, request)
         }
 
-        /** Asks for one sync as soon as the network allows. */
+        /**
+         * Asks for one sync as soon as the network allows. The user asked for it, so the summary
+         * is sent to the watch afterwards even if nothing changed.
+         */
         fun syncNow(context: Context) {
             val request =
                 OneTimeWorkRequestBuilder<SyncWorker>()
+                    .setInputData(workDataOf(KEY_USER_REQUEST to true))
                     .setConstraints(
                         Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build(),
                     ).build()

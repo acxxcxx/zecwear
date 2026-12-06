@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="app_name">zecwear</string>
-  <string name="app_title">zecwear (testnet)</string>
+  <string name="tagline">Watch-only Zcash companion for Wear OS</string>
+  <string name="testnet">Testnet</string>
+  <string name="ok">OK</string>
+
+  <string name="import_title">Add a viewing key</string>
   <string name="import_body">Paste a unified full viewing key (it starts with &quot;uviewtest&quot;). It lets this app see the account\'s incoming and outgoing transactions, but never spend. Never enter a seed phrase here.</string>
   <string name="import_key_label">Viewing key</string>
   <string name="import_birthday_label">Birthday height (at least %1$d)</string>
@@ -10,17 +14,49 @@
   <string name="error_invalid_key">This is not a testnet unified full viewing key.</string>
   <string name="error_invalid_birthday">Enter the block height the wallet was created at.</string>
   <string name="error_import_failed">The key could not be imported. Check the network and try again.</string>
+
   <string name="opening">Opening wallet…</string>
+  <string name="failed_title">Something went wrong</string>
   <string name="failed">Could not open the wallet (%1$s).</string>
-  <string name="sync_status">Status: %1$s, %2$d%%</string>
-  <string name="sync_heights">Scanned %1$s of %2$s</string>
-  <string name="sync_now">Sync now</string>
+
+  <string name="balance_title">Balance</string>
+  <string name="balance_unknown">Balance not known yet.</string>
+  <string name="amount_taz">%1$s TAZ</string>
+  <string name="balance_spendable">Spendable</string>
+  <string name="balance_pending">Pending</string>
+
+  <string name="sync_title">Sync</string>
+  <string name="sync_status">%1$s · %2$d%%</string>
+  <string name="sync_heights">Scanned block %1$s of %2$s</string>
   <string name="last_sync">Last background sync: %1$s</string>
   <string name="last_sync_never">not yet</string>
-  <string name="balance_unknown">Balance not known yet.</string>
-  <string name="balance_total">%1$s TAZ</string>
-  <string name="balance_spendable">Confirmed: %1$s TAZ</string>
-  <string name="balance_pending">Pending: %1$s TAZ</string>
-  <string name="pools_title">By pool (zatoshi)</string>
-  <string name="pool_line">%1$s: %2$d</string>
+  <string name="sync_now">Sync now</string>
+
+  <string name="server_title">Server</string>
+  <string name="server_note">This server can see when this phone syncs, but not the viewing key.</string>
+
+  <string name="pools_title">By pool</string>
+
+  <string name="roadmap_title">Roadmap</string>
+  <string name="roadmap_intro">Coming to zecwear. Tap a feature to read what it will do.</string>
+  <string name="stage_in_development">In development</string>
+  <string name="stage_planned">Planned</string>
+  <string name="coming_soon_note">Not available yet. Follow progress on the project page.</string>
+
+  <string name="feature_tile">Watch Tile</string>
+  <string name="feature_tile_body">Your balance and the time of the last sync as a Tile, one swipe away from the watch face. Hidden until you tap.</string>
+  <string name="feature_complication">Watch-face complication</string>
+  <string name="feature_complication_body">A small slot on your watch face that shows the sync state, and the balance if you choose to show it.</string>
+  <string name="feature_notifications">Payment notifications</string>
+  <string name="feature_notifications_body">A quiet notification on the watch when ZEC arrives. Amounts are hidden by default.</string>
+  <string name="feature_privacy">Privacy settings</string>
+  <string name="feature_privacy_body">A clear explanation of what a viewing key reveals, and one button to erase all wallet data from the phone and the watch.</string>
+  <string name="feature_server">Choose your server</string>
+  <string name="feature_server_body">Pick the lightwalletd server this phone syncs with, including your own.</string>
+  <string name="feature_incoming_only">Incoming-only mode</string>
+  <string name="feature_incoming_only_body">Watch for payments with an incoming viewing key, which cannot see what you spend. Depends on support in the Zcash Android SDK.</string>
+  <string name="feature_receive_qr">Receive QR on the watch</string>
+  <string name="feature_receive_qr_body">Show a QR code with a receiving address on the watch, so someone can pay you without you taking out your phone.</string>
+  <string name="feature_mainnet">Mainnet</string>
+  <string name="feature_mainnet_body">Real ZEC, after testing on testnet and a review of the app\'s security.</string>
 </resources>

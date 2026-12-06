@@ -4,9 +4,33 @@
   <string name="waiting_for_phone">Waiting for phone</string>
   <string name="tap_to_show">Tap to show balance</string>
   <string name="pending_amount">+%1$s %2$s pending</string>
-  <string name="synced_height">Block %1$d of %2$d</string>
+  <string name="synced_at">Synced · %1$d</string>
+  <plurals name="blocks_behind">
+    <item quantity="one">%1$d block behind</item>
+    <item quantity="other">%1$d blocks behind</item>
+  </plurals>
   <string name="refresh">Refresh</string>
   <string name="refresh_sent">Asked phone</string>
   <string name="refresh_no_phone">Phone not connected</string>
   <string name="refresh_failed">Refresh failed</string>
+  <string name="theme_name">Theme: %1$s</string>
+  <string name="theme_zcash">Zcash</string>
+  <string name="theme_midnight">Midnight</string>
+  <string name="theme_shielded">Shielded</string>
+  <string name="theme_paper">Paper</string>
+  <string name="spendable">Spendable</string>
+  <string name="updated_just_now">Updated just now</string>
+  <plurals name="updated_minutes">
+    <item quantity="one">Updated %1$d min ago</item>
+    <item quantity="other">Updated %1$d min ago</item>
+  </plurals>
+  <plurals name="updated_hours">
+    <item quantity="one">Updated %1$d hour ago</item>
+    <item quantity="other">Updated %1$d hours ago</item>
+  </plurals>
+  <plurals name="updated_days">
+    <item quantity="one">Updated %1$d day ago</item>
+    <item quantity="other">Updated %1$d days ago</item>
+  </plurals>
+  <string name="stale">Out of date · %1$s</string>
 </resources>

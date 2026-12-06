@@ -49,6 +49,12 @@ class ViewOnlyWallet private constructor(
     /** Lowest birthday the network accepts. */
     val minBirthday: Long get() = NETWORK.saplingActivationHeight.value
 
+    /**
+     * The lightwalletd server this app syncs through, as host:port. That server can see when this
+     * phone syncs, so the screen names it.
+     */
+    val server: String get() = "${ENDPOINT.host}:${ENDPOINT.port}"
+
     /** Wall-clock time of the last background sync that reached the chain tip, or null if none yet. */
     val lastSyncedAtMillis: StateFlow<Long?> = lastSynced.asStateFlow()
 
