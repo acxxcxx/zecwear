@@ -10,7 +10,9 @@ notification when ZEC arrives.
 
 > **Status: early prototype (v0.1, testnet only).** Nothing here is ready
 > for real funds. The phone app imports a UFVK and syncs it on testnet,
-> on screen and in the background. The watch side is not written yet.
+> on screen and in the background, and sends a summary to a simple watch
+> screen with a refresh button. Tile, Complication and notifications are
+> not written yet.
 
 ## Why view-only
 
@@ -52,8 +54,8 @@ Requirements: JDK 17 and the Android SDK (platform 36).
 
 1. Repository skeleton and shared model ✔
 2. View-only sync on the phone (testnet), checked against the source wallet ✔
-3. Background sync and key storage review
-4. Phone to watch protocol over the Wearable Data Layer
+3. Background sync and key storage review ✔
+4. Phone to watch protocol over the Wearable Data Layer ✔
 5. Tile, Complication and incoming-payment notifications
 6. Privacy settings, hardening and a first public testnet build
 
