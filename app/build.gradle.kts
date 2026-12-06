@@ -14,12 +14,37 @@ android {
         minSdk = 27
         targetSdk = 36
         versionCode = 1
-        versionName = "0.1.0-dev"
+        versionName = "0.1.0-alpha.1"
+    }
+
+    // Release signing comes from Gradle properties outside the repository. Without them
+    // (for example on CI) the release build is left unsigned.
+    val releaseKeystore = providers.gradleProperty("ZECWEAR_KEYSTORE").orNull
+    signingConfigs {
+        if (releaseKeystore != null) {
+            create("release") {
+                storeFile = file(releaseKeystore)
+                storePassword = providers.gradleProperty("ZECWEAR_STORE_PASSWORD").get()
+                keyAlias = providers.gradleProperty("ZECWEAR_KEY_ALIAS").get()
+                keyPassword = storePassword
+            }
+        }
     }
 
     buildTypes {
         release {
             isMinifyEnabled = false
+            signingConfig = signingConfigs.findByName("release")
+        }
+    }
+
+    // One phone APK per ABI: the Zcash SDK's native libraries make a universal APK large.
+    splits {
+        abi {
+            isEnable = true
+            reset()
+            include("arm64-v8a", "x86_64")
+            isUniversalApk = false
         }
     }
 
