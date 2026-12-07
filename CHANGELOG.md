@@ -14,12 +14,17 @@ uses [Semantic Versioning](https://semver.org/).
 - Phone setting for how long a balance shown on the watch stays visible:
   5, 10 (default), 30 or 60 seconds. It applies to the Tile and the watch
   app, and reaches the watch as a two-byte Data Layer item.
+- Watch-face complication (ranged value): a ring that is full right
+  after a sync and empty two hours later, with the network unit inside.
+  It never shows an amount or any other number. A tap opens the watch
+  app.
 
 ### Changed
 
 - The watch app now hides a shown balance again after the reveal time,
   like the Tile.
-- The Tile is no longer listed in the roadmap on the phone.
+- The Tile and the complication are no longer listed in the roadmap on
+  the phone.
 
 ## [0.1.0-alpha.1] - 2026-12-06
 

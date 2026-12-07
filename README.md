@@ -13,8 +13,9 @@ notification when ZEC arrives.
 > on screen and in the background, and sends a summary to a watch screen
 > and a Tile with a hidden-by-default balance, the time of the last sync,
 > a refresh button and a few colour themes. The phone sets how long a
-> shown balance stays visible (default 10 seconds). Complication and
-> notifications are not written yet.
+> shown balance stays visible (default 10 seconds). A watch-face
+> complication shows how fresh the data is as a ring, never an amount. Notifications
+> are not written yet.
 
 ## Try it
 

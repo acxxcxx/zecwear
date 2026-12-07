@@ -79,6 +79,12 @@ Where the summary is kept:
   it hidden when the Tile is shown again. Both happen even if the app
   process is gone. A redraw never reveals the balance by itself: only a
   tap on the Tile currently on screen does.
+- The complication sits on the watch face, where anyone can glance at it
+  and no tap can hide it again, so it never shows an amount: only a ring
+  that is full right after a sync and empty two hours later, with the
+  network unit inside. It shows no number at all, so nothing on it can be
+  mistaken for an amount. A unit test fails if its state gains an amount
+  field.
 
 The phone also publishes `/zecwear/v1/settings` when the user changes a
 watch setting. It is always two bytes: a schema version and the reveal
