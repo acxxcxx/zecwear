@@ -23,6 +23,10 @@ data class RecentTx(
  *
  * This is the only wallet data that leaves the phone. Keys, addresses, memos,
  * and transaction ids must never be added here.
+ *
+ * [incomingCount] is how many incoming transactions the phone knows for the account (expired
+ * ones left out). The watch notifies when it goes up; it identifies no transaction. Null when
+ * the summary came from schema version 1, which did not carry it.
  */
 data class WalletSummary(
     val network: WalletNetwork,
@@ -32,15 +36,17 @@ data class WalletSummary(
     val networkHeight: Long,
     val updatedAtEpochSec: Long,
     val recent: List<RecentTx>,
+    val incomingCount: Long? = null,
 ) {
     init {
         require(recent.size <= MAX_RECENT) { "at most $MAX_RECENT recent transactions" }
+        require(incomingCount == null || incomingCount >= 0) { "negative incoming count" }
     }
 
     val total: Zatoshi get() = spendable + pending
 
     companion object {
-        const val SCHEMA_VERSION: Int = 1
+        const val SCHEMA_VERSION: Int = 2
         const val MAX_RECENT: Int = 5
     }
 }

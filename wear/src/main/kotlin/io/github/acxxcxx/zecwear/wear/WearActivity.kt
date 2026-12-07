@@ -1,5 +1,8 @@
 package io.github.acxxcxx.zecwear.wear
 
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -45,6 +48,7 @@ import kotlinx.coroutines.delay
 class WearActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (savedInstanceState == null) askForNotifications()
         val summary = SummaryStore.get(this).summary
         val themes = ThemeStore.get(this)
         val settings = WatchSettingsStore.get(this).settings
@@ -74,6 +78,17 @@ class WearActivity : ComponentActivity() {
                         ),
                 )
             }
+        }
+    }
+
+    /** The "incoming payment" notification needs this on Android 13 and later. */
+    private fun askForNotifications() {
+        val needed = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+        if (needed &&
+            checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+        ) {
+            // The answer needs no callback: the notifier checks the permission each time.
+            requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), NOTIFICATION_REQUEST)
         }
     }
 }
@@ -280,3 +295,4 @@ private fun rememberNowEpochSec(): Long {
 private const val MILLIS_PER_SEC = 1_000L
 private const val TICK_MILLIS = 60_000L
 private const val REFRESH_RESULT_MILLIS = 3_000L
+private const val NOTIFICATION_REQUEST = 1

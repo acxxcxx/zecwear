@@ -4,12 +4,15 @@ import android.text.format.DateUtils
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -73,24 +76,46 @@ fun ServerCard(server: String) {
     }
 }
 
-/** How long the watch shows a balance the user tapped to see. Settings live on the phone. */
+/**
+ * Watch settings, which live on the phone: how long the watch shows a balance the user tapped to
+ * see, and whether the "incoming payment" notification may show the amount (off by default).
+ */
 @Composable
 fun WatchSettingsCard(
-    revealSeconds: Int,
+    settings: WatchSettings,
     onRevealSeconds: (Int) -> Unit,
+    onShowAmount: (Boolean) -> Unit,
 ) {
     SectionCard(title = stringResource(R.string.watch_settings_title)) {
         Text(stringResource(R.string.reveal_label), style = MaterialTheme.typography.titleSmall)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             WatchSettings.REVEAL_CHOICES.forEach { seconds ->
                 FilterChip(
-                    selected = seconds == revealSeconds,
+                    selected = seconds == settings.revealSeconds,
                     onClick = { onRevealSeconds(seconds) },
                     label = { Text(stringResource(R.string.reveal_seconds, seconds)) },
                 )
             }
         }
         Muted(stringResource(R.string.reveal_note))
+        Row(
+            modifier =
+                Modifier.fillMaxWidth().toggleable(
+                    settings.showAmountInNotification,
+                    onValueChange = onShowAmount,
+                ),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Text(
+                stringResource(R.string.notification_amount_label),
+                style = MaterialTheme.typography.titleSmall,
+                modifier = Modifier.weight(1f),
+            )
+            // The row handles the tap, so the switch only shows the state.
+            Switch(checked = settings.showAmountInNotification, onCheckedChange = null)
+        }
+        Muted(stringResource(R.string.notification_amount_note))
     }
 }
 

@@ -3,6 +3,9 @@
 
   <uses-feature android:name="android.hardware.type.watch" />
 
+  <!-- The "incoming payment" notification. Asked for when the watch app opens. -->
+  <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
   <!-- Nothing about the watched account may leave the device through backups. -->
   <application
     android:allowBackup="false"

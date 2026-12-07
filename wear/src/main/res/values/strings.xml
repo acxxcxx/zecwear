@@ -45,4 +45,12 @@
   <string name="complication_description_fresh">zecwear: phone data is up to date</string>
   <string name="complication_description_stale">zecwear: phone data is out of date</string>
   <string name="complication_description_no_data">zecwear: waiting for the phone</string>
+  <!-- Incoming payment notification: no amount unless the user turned it on on the phone. -->
+  <string name="notification_channel">Incoming payments</string>
+  <plurals name="incoming_payments">
+    <item quantity="one">Incoming payment</item>
+    <item quantity="other">%1$d incoming payments</item>
+  </plurals>
+  <string name="incoming_amount">+%1$s %2$s</string>
+  <string name="incoming_open_app">Tap to open zecwear</string>
 </resources>

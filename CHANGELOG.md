@@ -13,18 +13,26 @@ uses [Semantic Versioning](https://semver.org/).
   Tile uses the colours of the chosen watch theme.
 - Phone setting for how long a balance shown on the watch stays visible:
   5, 10 (default), 30 or 60 seconds. It applies to the Tile and the watch
-  app, and reaches the watch as a two-byte Data Layer item.
+  app, and reaches the watch as a three-byte Data Layer item.
 - Watch-face complication (ranged value): a ring that is full right
   after a sync and empty two hours later, with the network unit inside.
   It never shows an amount or any other number. A tap opens the watch
   app.
+- "Incoming payment" notification on the watch when the phone counts a
+  new incoming transaction. No amount by default; a phone setting (off
+  by default) shows it, and only when the watch can tell exactly which
+  payment arrived.
 
 ### Changed
 
 - The watch app now hides a shown balance again after the reveal time,
   like the Tile.
-- The Tile and the complication are no longer listed in the roadmap on
-  the phone.
+- The Tile, the complication and notifications are no longer listed in
+  the roadmap on the phone.
+- Data Layer schema version 2: the summary carries the incoming
+  transaction count and the settings item a flags byte. The watch still
+  reads version 1 data; a watch app older than this release reports
+  that it needs an update.
 
 ## [0.1.0-alpha.1] - 2026-12-06
 

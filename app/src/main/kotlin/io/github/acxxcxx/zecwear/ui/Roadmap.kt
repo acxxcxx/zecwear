@@ -43,7 +43,6 @@ enum class PlannedFeature(
     @param:StringRes val description: Int,
     val stage: Stage,
 ) {
-    NOTIFICATIONS(R.string.feature_notifications, R.string.feature_notifications_body, Stage.IN_DEVELOPMENT),
     PRIVACY(R.string.feature_privacy, R.string.feature_privacy_body, Stage.PLANNED),
     SERVER(R.string.feature_server, R.string.feature_server_body, Stage.PLANNED),
     INCOMING_ONLY(R.string.feature_incoming_only, R.string.feature_incoming_only_body, Stage.PLANNED),

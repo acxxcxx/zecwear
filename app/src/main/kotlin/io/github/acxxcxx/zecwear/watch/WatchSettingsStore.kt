@@ -28,9 +28,16 @@ class WatchSettingsStore private constructor(
 
     val settings: StateFlow<WatchSettings> = current.asStateFlow()
 
-    fun selectRevealSeconds(seconds: Int) {
-        val settings = WatchSettings(revealSeconds = seconds)
-        prefs.edit { putInt(KEY_REVEAL_SECONDS, seconds) }
+    fun selectRevealSeconds(seconds: Int) = update(current.value.copy(revealSeconds = seconds))
+
+    /** Whether the watch's "incoming payment" notification may show the amount. Off by default. */
+    fun setShowAmountInNotification(show: Boolean) = update(current.value.copy(showAmountInNotification = show))
+
+    private fun update(settings: WatchSettings) {
+        prefs.edit {
+            putInt(KEY_REVEAL_SECONDS, settings.revealSeconds)
+            putBoolean(KEY_SHOW_AMOUNT, settings.showAmountInNotification)
+        }
         current.value = settings
         val request =
             PutDataRequest
@@ -45,18 +52,19 @@ class WatchSettingsStore private constructor(
     }
 
     private fun load(): WatchSettings {
-        val seconds = prefs.getInt(KEY_REVEAL_SECONDS, WatchSettings.DEFAULT_REVEAL_SECONDS)
-        return if (seconds in WatchSettings.MIN_REVEAL_SECONDS..WatchSettings.MAX_REVEAL_SECONDS) {
-            WatchSettings(seconds)
-        } else {
-            WatchSettings()
-        }
+        val stored = prefs.getInt(KEY_REVEAL_SECONDS, WatchSettings.DEFAULT_REVEAL_SECONDS)
+        val inRange = stored in WatchSettings.MIN_REVEAL_SECONDS..WatchSettings.MAX_REVEAL_SECONDS
+        return WatchSettings(
+            revealSeconds = if (inRange) stored else WatchSettings.DEFAULT_REVEAL_SECONDS,
+            showAmountInNotification = prefs.getBoolean(KEY_SHOW_AMOUNT, false),
+        )
     }
 
     companion object {
         private const val TAG = "WatchSettings"
         private const val PREFS_NAME = "zecwear_watch_settings"
         private const val KEY_REVEAL_SECONDS = "reveal_seconds"
+        private const val KEY_SHOW_AMOUNT = "show_amount_in_notification"
 
         @Volatile
         private var instance: WatchSettingsStore? = null
