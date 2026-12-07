@@ -12,6 +12,10 @@
   <string name="refresh">Refresh</string>
   <string name="refresh_sent">Asked phone</string>
   <string name="refresh_no_phone">Phone not connected</string>
+  <!-- The Tile's compact chip cuts off labels longer than about ten characters. -->
+  <string name="tile_refresh_sent">Sent</string>
+  <string name="tile_refresh_no_phone">No phone</string>
+  <string name="tile_refresh_failed">Failed</string>
   <string name="refresh_failed">Refresh failed</string>
   <string name="theme_name">Theme: %1$s</string>
   <string name="theme_zcash">Zcash</string>
@@ -32,5 +36,8 @@
     <item quantity="one">Updated %1$d day ago</item>
     <item quantity="other">Updated %1$d days ago</item>
   </plurals>
+  <string name="tile_label">zecwear balance</string>
+  <string name="tile_updated_at">Updated %1$s</string>
+  <string name="revealed_description">Spendable %1$s %2$s. Tap to hide.</string>
   <string name="stale">Out of date · %1$s</string>
 </resources>

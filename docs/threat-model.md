@@ -72,6 +72,17 @@ Where the summary is kept:
   signing key on paired devices.
 - The watch app caches the last summary in its no-backup storage and
   shows the balance only after a tap.
+- The Tile shows the same cached summary, also hidden until a tap. A
+  shown balance hides again after the reveal time (default 10 seconds).
+  While the Tile is on screen the watch clock hides it (a dynamic
+  visibility in the Tile layout); a later frame of the Tile timeline keeps
+  it hidden when the Tile is shown again. Both happen even if the app
+  process is gone. A redraw never reveals the balance by itself: only a
+  tap on the Tile currently on screen does.
+
+The phone also publishes `/zecwear/v1/settings` when the user changes a
+watch setting. It is always two bytes: a schema version and the reveal
+time in seconds (3 to 120). It holds no wallet data.
 
 The watch can send `/zecwear/v1/refresh` with an empty body. The phone
 answers by asking for one background sync; repeated requests collapse
@@ -81,6 +92,6 @@ into the single pending one.
 
 | Risk | Status |
 |---|---|
-| Anyone who unlocks the watch can tap to see the balance. | Accepted for v0.1. Watch screen lock is the user's control. |
+| Anyone who unlocks the watch can tap to see the balance. | Accepted for v0.1. Watch screen lock is the user's control; a shown balance hides again after the reveal time. |
 | Play services keeps a copy of the summary outside zecwear's storage. | Accepted; it holds no key, address, memo or transaction id. |
 | A summary from an older or newer app version. | Rejected by the codec; the watch keeps its last good summary. |

@@ -37,14 +37,17 @@
 
   <string name="pools_title">By pool</string>
 
+  <string name="watch_settings_title">Watch</string>
+  <string name="reveal_label">Hide the balance again after</string>
+  <string name="reveal_seconds">%1$d s</string>
+  <string name="reveal_note">Applies to the watch app and the Tile. The balance on the watch is always hidden until you tap it.</string>
+
   <string name="roadmap_title">Roadmap</string>
   <string name="roadmap_intro">Coming to zecwear. Tap a feature to read what it will do.</string>
   <string name="stage_in_development">In development</string>
   <string name="stage_planned">Planned</string>
   <string name="coming_soon_note">Not available yet. Follow progress on the project page.</string>
 
-  <string name="feature_tile">Watch Tile</string>
-  <string name="feature_tile_body">Your balance and the time of the last sync as a Tile, one swipe away from the watch face. Hidden until you tap.</string>
   <string name="feature_complication">Watch-face complication</string>
   <string name="feature_complication_body">A small slot on your watch face that shows the sync state, and the balance if you choose to show it.</string>
   <string name="feature_notifications">Payment notifications</string>

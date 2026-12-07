@@ -33,6 +33,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.github.acxxcxx.zecwear.shared.WatchSettings
 import io.github.acxxcxx.zecwear.shared.Zatoshi
 import io.github.acxxcxx.zecwear.ui.BalanceCard
 import io.github.acxxcxx.zecwear.ui.Pill
@@ -41,12 +42,15 @@ import io.github.acxxcxx.zecwear.ui.RoadmapSection
 import io.github.acxxcxx.zecwear.ui.SectionCard
 import io.github.acxxcxx.zecwear.ui.ServerCard
 import io.github.acxxcxx.zecwear.ui.SyncCard
+import io.github.acxxcxx.zecwear.ui.WatchSettingsCard
 import io.github.acxxcxx.zecwear.ui.ZecwearTheme
 import io.github.acxxcxx.zecwear.wallet.BalanceView
 import io.github.acxxcxx.zecwear.wallet.PoolTotals
+import io.github.acxxcxx.zecwear.watch.WatchSettingsStore
 
 class MainActivity : ComponentActivity() {
     private val viewModel: WalletViewModel by viewModels()
+    private val settingsStore by lazy { WatchSettingsStore.get(this) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -56,18 +60,35 @@ class MainActivity : ComponentActivity() {
             ZecwearTheme {
                 Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
                     val state by viewModel.state.collectAsStateWithLifecycle()
-                    WalletScreen(state = state, onImport = viewModel::import, onSyncNow = viewModel::syncNow)
+                    val watchSettings by settingsStore.settings.collectAsStateWithLifecycle()
+                    WalletScreen(
+                        state = state,
+                        watchSettings = watchSettings,
+                        actions =
+                            WalletActions(
+                                onImport = viewModel::import,
+                                onSyncNow = viewModel::syncNow,
+                                onRevealSeconds = settingsStore::selectRevealSeconds,
+                            ),
+                    )
                 }
             }
         }
     }
 }
 
+/** What the user can do on the main screen. */
+private class WalletActions(
+    val onImport: (String, String) -> Unit,
+    val onSyncNow: () -> Unit,
+    val onRevealSeconds: (Int) -> Unit,
+)
+
 @Composable
 private fun WalletScreen(
     state: UiState,
-    onImport: (String, String) -> Unit,
-    onSyncNow: () -> Unit,
+    watchSettings: WatchSettings,
+    actions: WalletActions,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -77,7 +98,7 @@ private fun WalletScreen(
         Header()
         when (state) {
             is UiState.Import -> {
-                ImportForm(state, onImport)
+                ImportForm(state, actions.onImport)
             }
 
             UiState.Opening -> {
@@ -85,7 +106,8 @@ private fun WalletScreen(
             }
 
             is UiState.Watching -> {
-                Watching(state, onSyncNow)
+                Watching(state, actions.onSyncNow)
+                WatchSettingsCard(watchSettings.revealSeconds, actions.onRevealSeconds)
             }
 
             is UiState.Failed -> {
@@ -200,8 +222,8 @@ private fun WatchingPreview() {
                     balance = BalanceView(Zatoshi(1_320_000), Zatoshi.ZERO, pools),
                     server = "testnet.zec.rocks:443",
                 ),
-            onImport = { _, _ -> },
-            onSyncNow = {},
+            watchSettings = WatchSettings(),
+            actions = WalletActions(onImport = { _, _ -> }, onSyncNow = {}, onRevealSeconds = {}),
         )
     }
 }

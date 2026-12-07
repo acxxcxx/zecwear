@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tile picker preview: the hidden balance layout, drawn from plain shapes (no wallet data). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+  android:width="192dp"
+  android:height="192dp"
+  android:viewportWidth="192"
+  android:viewportHeight="192">
+  <path
+    android:fillColor="#FF000000"
+    android:pathData="M96,0a96,96 0,1 1,0 192a96,96 0,1 1,0 -192z" />
+  <path
+    android:fillColor="#FFB8B8B8"
+    android:pathData="M76,30h40a3,3 0,0 1,0 6h-40a3,3 0,0 1,0 -6z" />
+  <path
+    android:fillColor="#FFFFFFFF"
+    android:pathData="M46,82h100a7,7 0,0 1,0 14h-100a7,7 0,0 1,0 -14z" />
+  <path
+    android:fillColor="#FFB8B8B8"
+    android:pathData="M62,112h68a3,3 0,0 1,0 6h-68a3,3 0,0 1,0 -6z" />
+  <path
+    android:fillColor="#FFF4B728"
+    android:pathData="M70,142h52a14,14 0,0 1,0 28h-52a14,14 0,0 1,0 -28z" />
+</vector>

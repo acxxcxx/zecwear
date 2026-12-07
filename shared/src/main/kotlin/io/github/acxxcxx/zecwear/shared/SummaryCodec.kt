@@ -13,6 +13,9 @@ object DataLayerPaths {
 
     /** Message from the watch asking the phone to sync now. Carries no payload. */
     const val REFRESH: String = "/zecwear/v1/refresh"
+
+    /** `DataItem` holding the user's [WatchSettings], encoded with [SettingsCodec]. */
+    const val SETTINGS: String = "/zecwear/v1/settings"
 }
 
 /** Outcome of [SummaryCodec.decode]. */

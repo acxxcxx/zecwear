@@ -43,7 +43,6 @@ enum class PlannedFeature(
     @param:StringRes val description: Int,
     val stage: Stage,
 ) {
-    TILE(R.string.feature_tile, R.string.feature_tile_body, Stage.IN_DEVELOPMENT),
     COMPLICATION(R.string.feature_complication, R.string.feature_complication_body, Stage.IN_DEVELOPMENT),
     NOTIFICATIONS(R.string.feature_notifications, R.string.feature_notifications_body, Stage.IN_DEVELOPMENT),
     PRIVACY(R.string.feature_privacy, R.string.feature_privacy_body, Stage.PLANNED),
