@@ -1,6 +1,6 @@
 # zecwear
 
-A watch-only Zcash companion for Wear OS.
+A watch-only Wear OS companion for Zcash.
 
 zecwear lets you keep an eye on a Zcash wallet from your wrist without
 putting any spending power on your phone or watch. The phone app imports
@@ -37,20 +37,26 @@ Testnet only (TAZ). Bug reports and feedback are welcome in the
 
 ## Screenshots
 
-Watch app on the Wear OS emulator, testnet wallet:
+Wear OS emulator, testnet wallet:
 
 <p>
-  <img src="docs/images/watch-hidden.png" width="180" alt="Watch screen with the balance hidden: Tap to show balance, Updated 1 min ago, Synced at block 4702046, Refresh button">
-  <img src="docs/images/watch-balance.png" width="180" alt="Watch screen after a tap: Spendable 0.0132 TAZ, Updated 1 min ago, Synced at block 4702046">
-  <img src="docs/images/watch-theme-shielded.png" width="180" alt="The same screen in the Shielded theme, dark blue with a teal button">
-  <img src="docs/images/watch-theme-paper.png" width="180" alt="The same screen in the Paper theme, light cream with a dark button">
+  <img src="docs/images/watch-tile.png" width="180" alt="zecwear Tile in the Amber theme: ring mark and name, balance card showing four dots and TAZ with Tap to show balance, green dot with the last update time, Refresh button, and a freshness ring along the edge">
+  <img src="docs/images/watch-complication.png" width="180" alt="Watch face with the zecwear complication: a nearly full freshness ring with TAZ in the middle, no amount">
+  <img src="docs/images/watch-hidden.png" width="180" alt="Watch app in the Amber theme with the balance hidden: Tap to show balance, Updated 6 min ago, Synced at block 4715547, Refresh button">
+  <img src="docs/images/watch-balance.png" width="180" alt="Watch app after a tap: Spendable 0.0132 TAZ, Updated 6 min ago, Synced at block 4715547">
+  <img src="docs/images/watch-theme-shielded.png" width="180" alt="The watch app in the Shielded theme, dark blue with a teal button">
+  <img src="docs/images/watch-theme-paper.png" width="180" alt="The watch app in the Paper theme, light cream with a dark button">
 </p>
 
-- The balance stays hidden until you tap the screen.
+- The balance stays hidden until you tap it, on the Tile and in the app,
+  and hides again after a time you choose on the phone.
 - After a tap you see the spendable balance, how old the data is, and the
   block the phone has synced to. Refresh asks the phone to sync now.
-- Data older than two hours is marked "Out of date".
-- Tap the theme name to switch between colour themes.
+- The ring on the Tile and the complication empties as the data ages.
+  Data older than two hours is marked "Out of date".
+- The complication never shows an amount, because a watch face cannot
+  hide what it shows.
+- Tap the theme name in the app to switch between colour themes.
 
 ## Why view-only
 

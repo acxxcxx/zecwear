@@ -69,7 +69,7 @@ dependencies {
     implementation(libs.play.services.wearable)
     implementation(libs.wear.tiles)
     implementation(libs.wear.protolayout)
-    implementation(libs.wear.protolayout.material)
+    implementation(libs.wear.protolayout.material3)
     implementation(libs.wear.complications.data.source.ktx)
     implementation(libs.concurrent.futures.ktx)
 

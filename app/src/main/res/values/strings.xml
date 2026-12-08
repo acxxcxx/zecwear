@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="app_name">zecwear</string>
-  <string name="tagline">Watch-only Zcash companion for Wear OS</string>
+  <string name="tagline">Watch-only Wear OS companion for Zcash</string>
   <string name="testnet">Testnet</string>
   <string name="ok">OK</string>
 

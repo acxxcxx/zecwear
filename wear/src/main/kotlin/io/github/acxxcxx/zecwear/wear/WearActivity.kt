@@ -38,10 +38,10 @@ import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.Text
 import io.github.acxxcxx.zecwear.shared.WalletNetwork
 import io.github.acxxcxx.zecwear.shared.WalletSummary
+import io.github.acxxcxx.zecwear.wear.theme.RingEmblem
 import io.github.acxxcxx.zecwear.wear.theme.ThemePalette
 import io.github.acxxcxx.zecwear.wear.theme.ThemeStore
 import io.github.acxxcxx.zecwear.wear.theme.WatchTheme
-import io.github.acxxcxx.zecwear.wear.theme.ZEmblem
 import io.github.acxxcxx.zecwear.wear.tile.requestTileUpdate
 import kotlinx.coroutines.delay
 
@@ -121,7 +121,7 @@ private fun ThemedFace(
         modifier = Modifier.fillMaxSize().background(colors.background),
         contentAlignment = Alignment.Center,
     ) {
-        ZEmblem(colors.emblem, Modifier.fillMaxSize().padding(6.dp))
+        RingEmblem(colors.emblem, Modifier.fillMaxSize().padding(6.dp))
         Column(
             modifier =
                 Modifier

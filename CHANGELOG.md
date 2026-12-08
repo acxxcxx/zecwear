@@ -9,7 +9,7 @@ uses [Semantic Versioning](https://semver.org/).
 ### Added
 
 - Watch Tile: the balance hidden until tapped, the time of the last sync
-  with an out-of-date warning after two hours, and a refresh chip. The
+  with an out-of-date warning after two hours, and a refresh button. The
   Tile uses the colours of the chosen watch theme.
 - Phone setting for how long a balance shown on the watch stays visible:
   5, 10 (default), 30 or 60 seconds. It applies to the Tile and the watch
@@ -33,6 +33,15 @@ uses [Semantic Versioning](https://semver.org/).
   transaction count and the settings item a flags byte. The watch still
   reads version 1 data; a watch app older than this release reports
   that it needs an update.
+- New visual identity: an open ring with a dot replaces the Z emblem in
+  the watch app, the launcher icons and the notification icon. The yellow
+  theme is now called "Amber" (a stored choice carries over), with warm
+  yellow and amber colours.
+- Redesigned Tile: zecwear mark, a balance card with a masked amount, a
+  status dot next to the last update time, a refresh button along the
+  bottom edge, and a freshness ring along the screen edge like the
+  complication.
+- The tagline now reads "Watch-only Wear OS companion for Zcash".
 
 ## [0.1.0-alpha.1] - 2026-12-06
 

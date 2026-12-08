@@ -28,16 +28,17 @@ enum class WatchTheme(
     @param:StringRes val label: Int,
     val palette: ThemePalette,
 ) {
-    ZCASH(
+    /** Stored as "zcash" because that id shipped in 0.1.0-alpha.1; only the name changed. */
+    AMBER(
         "zcash",
-        R.string.theme_zcash,
+        R.string.theme_amber,
         ThemePalette(
-            R.color.zcash_background,
-            R.color.zcash_content,
-            R.color.zcash_muted,
-            R.color.zcash_button,
-            R.color.zcash_button_content,
-            R.color.zcash_emblem,
+            R.color.amber_background,
+            R.color.amber_content,
+            R.color.amber_muted,
+            R.color.amber_button,
+            R.color.amber_button_content,
+            R.color.amber_emblem,
         ),
     ),
     MIDNIGHT(
@@ -82,7 +83,7 @@ enum class WatchTheme(
     fun next(): WatchTheme = entries[(ordinal + 1) % entries.size]
 
     companion object {
-        val DEFAULT = ZCASH
+        val DEFAULT = AMBER
 
         /** Finds a stored theme; unknown or missing ids fall back to [DEFAULT]. */
         fun fromId(id: String?): WatchTheme = entries.firstOrNull { it.id == id } ?: DEFAULT
