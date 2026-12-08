@@ -18,6 +18,11 @@ uses [Semantic Versioning](https://semver.org/).
   after a sync and empty two hours later, with the network unit inside.
   It never shows an amount or any other number. A tap opens the watch
   app.
+- Two optional watch faces in Watch Face Format, each its own APK with
+  no code: "zecwear Ring" (digital, the freshness ring along the edge and
+  the date) and "zecwear Ledger" (analog, a small freshness ring and the
+  date). Both use the zecwear complication by default and dim in ambient
+  mode. The release workflow builds and signs them with the other APKs.
 - "Incoming payment" notification on the watch when the phone counts a
   new incoming transaction. No amount by default; a phone setting (off
   by default) shows it, and only when the watch can tell exactly which

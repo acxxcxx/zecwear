@@ -34,7 +34,7 @@ jobs:
       - name: Check the tag matches versionName
         run: |
           version="${GITHUB_REF_NAME#v}"
-          for module in app wear; do
+          for module in app wear watchface-ring watchface-ledger; do
             grep -q "versionName = \"$version\"" "$module/build.gradle.kts" \
               || { echo "::error::$module versionName is not $version"; exit 1; }
           done
@@ -62,7 +62,8 @@ jobs:
           ORG_GRADLE_PROJECT_ZECWEAR_KEY_ALIAS: ${{ secrets.ZECWEAR_KEY_ALIAS }}
         run: |
           export ORG_GRADLE_PROJECT_ZECWEAR_KEYSTORE="$RUNNER_TEMP/release.jks"
-          ./gradlew :app:assembleRelease :wear:assembleRelease --console=plain \
+          ./gradlew :app:assembleRelease :wear:assembleRelease \
+            :watchface-ring:assembleRelease :watchface-ledger:assembleRelease --console=plain \
             -Dorg.gradle.jvmargs="-Xmx4g -Dfile.encoding=UTF-8"
 
       - name: Remove the keystore
@@ -75,6 +76,8 @@ jobs:
           cp app/build/outputs/apk/release/app-arm64-v8a-release.apk "dist/zecwear-phone-$VERSION-arm64-v8a.apk"
           cp app/build/outputs/apk/release/app-x86_64-release.apk "dist/zecwear-phone-$VERSION-x86_64.apk"
           cp wear/build/outputs/apk/release/wear-release.apk "dist/zecwear-watch-$VERSION.apk"
+          cp watchface-ring/build/outputs/apk/release/watchface-ring-release.apk "dist/zecwear-watchface-ring-$VERSION.apk"
+          cp watchface-ledger/build/outputs/apk/release/watchface-ledger-release.apk "dist/zecwear-watchface-ledger-$VERSION.apk"
           apksigner="$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)apksigner"
           for apk in dist/*.apk; do
             digest="$("$apksigner" verify --print-certs "$apk" | sed -n 's/.*certificate SHA-256 digest: //p' | head -1)"

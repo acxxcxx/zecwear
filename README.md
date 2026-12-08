@@ -16,7 +16,8 @@ notification when ZEC arrives.
 > shown balance stays visible (default 10 seconds). A watch-face
 > complication shows how fresh the data is as a ring, never an amount,
 > and the watch notifies when a payment arrives, without the amount
-> unless you turn it on.
+> unless you turn it on. Two optional zecwear watch faces, a digital one
+> and an analog one, show that ring by default.
 
 ## Try it
 
@@ -42,6 +43,8 @@ Wear OS emulator, testnet wallet:
 <p>
   <img src="docs/images/watch-tile.png" width="180" alt="zecwear Tile in the Amber theme: ring mark and name, balance card showing four dots and TAZ with Tap to show balance, green dot with the last update time, Refresh button, and a freshness ring along the edge">
   <img src="docs/images/watch-complication.png" width="180" alt="Watch face with the zecwear complication: a nearly full freshness ring with TAZ in the middle, no amount">
+  <img src="watchface-ring/src/main/res/drawable-nodpi/preview.png" width="180" alt="zecwear Ring watch face: digital time and date inside a yellow freshness ring along the edge, with an amber dot at twelve o'clock">
+  <img src="watchface-ledger/src/main/res/drawable-nodpi/preview.png" width="180" alt="zecwear Ledger watch face: analog hands, yellow quarter ticks, an amber dot at twelve o'clock and a small freshness ring with TAZ at the bottom">
   <img src="docs/images/watch-hidden.png" width="180" alt="Watch app in the Amber theme with the balance hidden: Tap to show balance, Updated 6 min ago, Synced at block 4715547, Refresh button">
   <img src="docs/images/watch-balance.png" width="180" alt="Watch app after a tap: Spendable 0.0132 TAZ, Updated 6 min ago, Synced at block 4715547">
   <img src="docs/images/watch-theme-shielded.png" width="180" alt="The watch app in the Shielded theme, dark blue with a teal button">
@@ -80,6 +83,7 @@ transactions of the account. Treat it as sensitive.
 | `:shared` | Plain Kotlin data model and Data Layer protocol. No Zcash SDK. |
 | `:app` | Phone app: UFVK import, view-only sync, background sync, sender. |
 | `:wear` | Watch app: Tile, Complication, notifications, receiver. No Zcash SDK. |
+| `:watchface-ring`, `:watchface-ledger` | Optional watch faces in Watch Face Format: XML and images only, no code. Each is its own APK and shows the zecwear complication. |
 
 Phone and watch apps share the application id `io.github.acxxcxx.zecwear`
 so the Wearable Data Layer can pair them.

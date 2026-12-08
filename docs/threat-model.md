@@ -12,6 +12,10 @@ the watch over the Wearable Data Layer.
 | Synced wallet data | Balances and transaction history derived from the UFVK. |
 | Watch summary | Balances, sync heights and up to five recent transactions, copied to the watch. |
 
+The zecwear watch faces are Watch Face Format packages: XML and images, no code. They cannot
+read the summary; they only draw what the zecwear complication provides, which is the data
+freshness and the network unit, never an amount.
+
 zecwear never handles a seed phrase or a spending key.
 
 ## Viewing key storage (phone)
