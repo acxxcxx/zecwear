@@ -28,6 +28,13 @@ class ComplicationStateTest {
     }
 
     @Test
+    fun `every state has a label, so the complication is never empty`() {
+        assertEquals(NO_DATA_LABEL, ComplicationState.NoData.label())
+        assertEquals("TAZ", complicationState(summary(), updated).label())
+        assertEquals("ZEC", complicationState(summary(WalletNetwork.MAINNET), updated + STALE_AFTER_SEC).label())
+    }
+
+    @Test
     fun `just synced fills the ring`() {
         assertEquals(
             ComplicationState.Fresh("TAZ", FRESHNESS_RANGE_SEC),

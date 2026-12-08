@@ -42,15 +42,9 @@ class ZecwearComplicationService : SuspendingComplicationDataSourceService() {
     ): ComplicationData? {
         if (type != ComplicationType.RANGED_VALUE) return null
         val secondsLeft = (state as? ComplicationState.Fresh)?.secondsLeft ?: 0L
-        val unit =
-            when (state) {
-                ComplicationState.NoData -> null
-                is ComplicationState.Stale -> state.unit
-                is ComplicationState.Fresh -> state.unit
-            }
         return RangedValueComplicationData
             .Builder(secondsLeft.toFloat(), 0f, FRESHNESS_RANGE_SEC.toFloat(), plain(getString(descriptionOf(state))))
-            .setText(unit?.let { plain(it) })
+            .setText(plain(state.label()))
             .setTapAction(tap)
             .build()
     }
