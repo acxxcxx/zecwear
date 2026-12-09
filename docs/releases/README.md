@@ -3,7 +3,8 @@
 Pushing a tag `vX.Y.Z` (or `vX.Y.Z-suffix` for a pre-release) runs
 [`release.yml`](../../.github/workflows/release.yml). It:
 
-1. checks that the tag matches `versionName` in `app` and `wear`;
+1. checks that the tag matches `versionName` in `app`, `wear` and both
+   watch face modules;
 2. builds the release APKs and signs them with the release key;
 3. fails if any APK is signed with a different certificate;
 4. writes `SHA256SUMS.txt` and a build provenance attestation;
