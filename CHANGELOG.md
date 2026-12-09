@@ -6,6 +6,10 @@ uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.0-alpha.2] - 2026-12-09
+
+Second testnet preview: the watch surfaces. Still testnet only (TAZ).
+
 ### Added
 
 - Watch Tile: the balance hidden until tapped, the time of the last sync
@@ -48,6 +52,21 @@ uses [Semantic Versioning](https://semver.org/).
   complication.
 - The tagline now reads "Watch-only Wear OS companion for Zcash".
 
+### Known limitations
+
+- The incoming payment notification has not yet been seen for a real
+  testnet payment. Its logic is covered by unit tests, and the permission
+  prompt and the version 2 data were checked on a device, but no testnet
+  faucet could pay out during testing.
+- The Tile's refresh button along the bottom edge was only seen on an
+  older emulator renderer, which draws a plain button instead.
+- The watch faces need Wear OS 4 or later. On a square screen they keep
+  their round design.
+- A full viewing key also reveals outgoing transactions. Importing an
+  incoming viewing key is not possible with the current Zcash Android SDK.
+- Periodic background work can stay marked as running after Android kills
+  the app, until the app is opened again.
+
 ## [0.1.0-alpha.1] - 2026-12-06
 
 First testnet preview. Not for real funds: the app only works on the
@@ -86,5 +105,6 @@ Zcash testnet (TAZ).
 - Periodic background work can stay marked as running after Android kills
   the app, until the app is opened again.
 
-[Unreleased]: https://github.com/acxxcxx/zecwear/compare/v0.1.0-alpha.1...HEAD
+[Unreleased]: https://github.com/acxxcxx/zecwear/compare/v0.1.0-alpha.2...HEAD
+[0.1.0-alpha.2]: https://github.com/acxxcxx/zecwear/compare/v0.1.0-alpha.1...v0.1.0-alpha.2
 [0.1.0-alpha.1]: https://github.com/acxxcxx/zecwear/releases/tag/v0.1.0-alpha.1
