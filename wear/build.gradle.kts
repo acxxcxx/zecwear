@@ -70,6 +70,7 @@ dependencies {
     implementation(libs.wear.tiles)
     implementation(libs.wear.protolayout)
     implementation(libs.wear.protolayout.material)
+    implementation(libs.wear.complications.data.source.ktx)
     implementation(libs.concurrent.futures.ktx)
 
     testImplementation(libs.junit)

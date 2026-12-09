@@ -40,4 +40,9 @@
   <string name="tile_updated_at">Updated %1$s</string>
   <string name="revealed_description">Spendable %1$s %2$s. Tap to hide.</string>
   <string name="stale">Out of date · %1$s</string>
+  <!-- Complication: on the watch face, so never an amount, and no number that could pass for one. -->
+  <string name="complication_label">zecwear data freshness</string>
+  <string name="complication_description_fresh">zecwear: phone data is up to date</string>
+  <string name="complication_description_stale">zecwear: phone data is out of date</string>
+  <string name="complication_description_no_data">zecwear: waiting for the phone</string>
 </resources>

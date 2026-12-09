@@ -48,8 +48,6 @@
   <string name="stage_planned">Planned</string>
   <string name="coming_soon_note">Not available yet. Follow progress on the project page.</string>
 
-  <string name="feature_complication">Watch-face complication</string>
-  <string name="feature_complication_body">A small slot on your watch face that shows the sync state, and the balance if you choose to show it.</string>
   <string name="feature_notifications">Payment notifications</string>
   <string name="feature_notifications_body">A quiet notification on the watch when ZEC arrives. Amounts are hidden by default.</string>
   <string name="feature_privacy">Privacy settings</string>
