@@ -67,6 +67,10 @@ dependencies {
     implementation(libs.compose.ui)
     implementation(libs.wear.compose.material3)
     implementation(libs.play.services.wearable)
+    implementation(libs.wear.tiles)
+    implementation(libs.wear.protolayout)
+    implementation(libs.wear.protolayout.material)
+    implementation(libs.concurrent.futures.ktx)
 
     testImplementation(libs.junit)
 }

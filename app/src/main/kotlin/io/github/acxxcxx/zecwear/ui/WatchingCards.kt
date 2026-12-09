@@ -1,9 +1,11 @@
 package io.github.acxxcxx.zecwear.ui
 
 import android.text.format.DateUtils
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -13,8 +15,10 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import io.github.acxxcxx.zecwear.R
 import io.github.acxxcxx.zecwear.UiState
+import io.github.acxxcxx.zecwear.shared.WatchSettings
 import io.github.acxxcxx.zecwear.shared.Zatoshi
 import io.github.acxxcxx.zecwear.wallet.BalanceView
 
@@ -66,6 +70,27 @@ fun ServerCard(server: String) {
     SectionCard(title = stringResource(R.string.server_title)) {
         Text(text = server, fontFamily = FontFamily.Monospace)
         Muted(stringResource(R.string.server_note))
+    }
+}
+
+/** How long the watch shows a balance the user tapped to see. Settings live on the phone. */
+@Composable
+fun WatchSettingsCard(
+    revealSeconds: Int,
+    onRevealSeconds: (Int) -> Unit,
+) {
+    SectionCard(title = stringResource(R.string.watch_settings_title)) {
+        Text(stringResource(R.string.reveal_label), style = MaterialTheme.typography.titleSmall)
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            WatchSettings.REVEAL_CHOICES.forEach { seconds ->
+                FilterChip(
+                    selected = seconds == revealSeconds,
+                    onClick = { onRevealSeconds(seconds) },
+                    label = { Text(stringResource(R.string.reveal_seconds, seconds)) },
+                )
+            }
+        }
+        Muted(stringResource(R.string.reveal_note))
     }
 }
 

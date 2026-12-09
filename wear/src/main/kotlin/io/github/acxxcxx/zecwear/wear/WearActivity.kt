@@ -39,6 +39,7 @@ import io.github.acxxcxx.zecwear.wear.theme.ThemePalette
 import io.github.acxxcxx.zecwear.wear.theme.ThemeStore
 import io.github.acxxcxx.zecwear.wear.theme.WatchTheme
 import io.github.acxxcxx.zecwear.wear.theme.ZEmblem
+import io.github.acxxcxx.zecwear.wear.tile.requestTileUpdate
 import kotlinx.coroutines.delay
 
 class WearActivity : ComponentActivity() {
@@ -46,6 +47,7 @@ class WearActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         val summary = SummaryStore.get(this).summary
         val themes = ThemeStore.get(this)
+        val settings = WatchSettingsStore.get(this).settings
         setContent {
             MaterialTheme {
                 var refresh by rememberSaveable { mutableStateOf<RefreshResult?>(null) }
@@ -60,25 +62,45 @@ class WearActivity : ComponentActivity() {
                 ThemedFace(
                     theme = theme,
                     summary = summary.value,
+                    revealSeconds = settings.value.revealSeconds,
                     refresh = refresh,
-                    onRefresh = { RefreshRequester.request(this) { refresh = it } },
-                    onNextTheme = { themes.select(theme.next()) },
+                    actions =
+                        FaceActions(
+                            onRefresh = { RefreshRequester.request(this) { refresh = it } },
+                            onNextTheme = {
+                                themes.select(theme.next())
+                                requestTileUpdate(this)
+                            },
+                        ),
                 )
             }
         }
     }
 }
 
+/** What the user can do on the watch screen besides revealing the balance. */
+private class FaceActions(
+    val onRefresh: () -> Unit,
+    val onNextTheme: () -> Unit,
+)
+
 /** The whole watch face: theme background, faint Z emblem, and the summary or a waiting message. */
 @Composable
 private fun ThemedFace(
     theme: WatchTheme,
     summary: WalletSummary?,
+    revealSeconds: Int,
     refresh: RefreshResult?,
-    onRefresh: () -> Unit,
-    onNextTheme: () -> Unit,
+    actions: FaceActions,
 ) {
     var revealed by rememberSaveable { mutableStateOf(false) }
+    // A shown balance hides again by itself after the time set on the phone.
+    LaunchedEffect(revealed, revealSeconds) {
+        if (revealed) {
+            delay(revealSeconds * MILLIS_PER_SEC)
+            revealed = false
+        }
+    }
     val colors = theme.palette.resolve()
     Box(
         modifier = Modifier.fillMaxSize().background(colors.background),
@@ -105,12 +127,12 @@ private fun ThemedFace(
                 Balance(colors, summary, revealed, rememberNowEpochSec())
             }
             Spacer(Modifier.height(6.dp))
-            RefreshButton(colors, refresh, onRefresh)
+            RefreshButton(colors, refresh, actions.onRefresh)
             Text(
                 text = stringResource(R.string.theme_name, stringResource(theme.label)),
                 color = colors.muted,
                 style = MaterialTheme.typography.labelSmall,
-                modifier = Modifier.clickable(onClick = onNextTheme).padding(6.dp),
+                modifier = Modifier.clickable(onClick = actions.onNextTheme).padding(6.dp),
             )
         }
     }

@@ -11,9 +11,10 @@ notification when ZEC arrives.
 > **Status: early prototype (v0.1, testnet only).** Nothing here is ready
 > for real funds. The phone app imports a UFVK and syncs it on testnet,
 > on screen and in the background, and sends a summary to a watch screen
-> with a hidden-by-default balance, the age of the data, a refresh button
-> and a few colour themes. Tile, Complication and notifications are not
-> written yet.
+> and a Tile with a hidden-by-default balance, the time of the last sync,
+> a refresh button and a few colour themes. The phone sets how long a
+> shown balance stays visible (default 10 seconds). Complication and
+> notifications are not written yet.
 
 ## Try it
 

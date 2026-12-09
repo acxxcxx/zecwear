@@ -6,6 +6,21 @@ uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- Watch Tile: the balance hidden until tapped, the time of the last sync
+  with an out-of-date warning after two hours, and a refresh chip. The
+  Tile uses the colours of the chosen watch theme.
+- Phone setting for how long a balance shown on the watch stays visible:
+  5, 10 (default), 30 or 60 seconds. It applies to the Tile and the watch
+  app, and reaches the watch as a two-byte Data Layer item.
+
+### Changed
+
+- The watch app now hides a shown balance again after the reveal time,
+  like the Tile.
+- The Tile is no longer listed in the roadmap on the phone.
+
 ## [0.1.0-alpha.1] - 2026-12-06
 
 First testnet preview. Not for real funds: the app only works on the

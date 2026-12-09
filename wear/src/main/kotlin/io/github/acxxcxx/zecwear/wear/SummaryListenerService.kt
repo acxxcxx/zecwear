@@ -5,22 +5,42 @@ import com.google.android.gms.wearable.DataEvent
 import com.google.android.gms.wearable.DataEventBuffer
 import com.google.android.gms.wearable.WearableListenerService
 import io.github.acxxcxx.zecwear.shared.DataLayerPaths
+import io.github.acxxcxx.zecwear.wear.tile.requestTileUpdate
 
 /**
- * Receives the summary item from the phone, also while the watch app is closed, and caches it.
+ * Receives the summary and the settings items from the phone, also while the watch app is
+ * closed, keeps them, and asks the Tile to redraw.
  *
- * The manifest filter limits deliveries to [DataLayerPaths.SUMMARY]; the path is checked again here.
+ * The manifest filter limits deliveries to [DataLayerPaths.SUMMARY] and [DataLayerPaths.SETTINGS];
+ * the path is checked again here.
  */
 class SummaryListenerService : WearableListenerService() {
     override fun onDataChanged(dataEvents: DataEventBuffer) {
-        val store = SummaryStore.get(this)
+        var changed = false
         dataEvents
-            .filter { it.type == DataEvent.TYPE_CHANGED && it.dataItem.uri.path == DataLayerPaths.SUMMARY }
-            .mapNotNull { it.dataItem.data }
-            .forEach { bytes ->
+            .filter { it.type == DataEvent.TYPE_CHANGED }
+            .forEach { event ->
+                val bytes = event.dataItem.data ?: return@forEach
                 // Only the outcome is logged, never the content.
-                if (!store.save(bytes)) Log.w(TAG, "ignored a summary that does not decode")
+                when (event.dataItem.uri.path) {
+                    DataLayerPaths.SUMMARY -> {
+                        if (SummaryStore.get(this).save(bytes)) {
+                            changed = true
+                        } else {
+                            Log.w(TAG, "ignored a summary that does not decode")
+                        }
+                    }
+
+                    DataLayerPaths.SETTINGS -> {
+                        if (WatchSettingsStore.get(this).save(bytes)) {
+                            changed = true
+                        } else {
+                            Log.w(TAG, "ignored settings that do not decode")
+                        }
+                    }
+                }
             }
+        if (changed) requestTileUpdate(this)
     }
 
     private companion object {
