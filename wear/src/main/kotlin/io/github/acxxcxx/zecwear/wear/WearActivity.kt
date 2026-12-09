@@ -1,5 +1,8 @@
 package io.github.acxxcxx.zecwear.wear
 
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -35,16 +38,17 @@ import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.Text
 import io.github.acxxcxx.zecwear.shared.WalletNetwork
 import io.github.acxxcxx.zecwear.shared.WalletSummary
+import io.github.acxxcxx.zecwear.wear.theme.RingEmblem
 import io.github.acxxcxx.zecwear.wear.theme.ThemePalette
 import io.github.acxxcxx.zecwear.wear.theme.ThemeStore
 import io.github.acxxcxx.zecwear.wear.theme.WatchTheme
-import io.github.acxxcxx.zecwear.wear.theme.ZEmblem
 import io.github.acxxcxx.zecwear.wear.tile.requestTileUpdate
 import kotlinx.coroutines.delay
 
 class WearActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (savedInstanceState == null) askForNotifications()
         val summary = SummaryStore.get(this).summary
         val themes = ThemeStore.get(this)
         val settings = WatchSettingsStore.get(this).settings
@@ -74,6 +78,17 @@ class WearActivity : ComponentActivity() {
                         ),
                 )
             }
+        }
+    }
+
+    /** The "incoming payment" notification needs this on Android 13 and later. */
+    private fun askForNotifications() {
+        val needed = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+        if (needed &&
+            checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+        ) {
+            // The answer needs no callback: the notifier checks the permission each time.
+            requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), NOTIFICATION_REQUEST)
         }
     }
 }
@@ -106,7 +121,7 @@ private fun ThemedFace(
         modifier = Modifier.fillMaxSize().background(colors.background),
         contentAlignment = Alignment.Center,
     ) {
-        ZEmblem(colors.emblem, Modifier.fillMaxSize().padding(6.dp))
+        RingEmblem(colors.emblem, Modifier.fillMaxSize().padding(6.dp))
         Column(
             modifier =
                 Modifier
@@ -280,3 +295,4 @@ private fun rememberNowEpochSec(): Long {
 private const val MILLIS_PER_SEC = 1_000L
 private const val TICK_MILLIS = 60_000L
 private const val REFRESH_RESULT_MILLIS = 3_000L
+private const val NOTIFICATION_REQUEST = 1

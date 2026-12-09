@@ -16,4 +16,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "zecwear"
 
-include(":shared", ":app", ":wear")
+include(":shared", ":app", ":wear", ":watchface-ring", ":watchface-ledger")

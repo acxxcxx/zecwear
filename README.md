@@ -1,6 +1,6 @@
 # zecwear
 
-A watch-only Zcash companion for Wear OS.
+A watch-only Wear OS companion for Zcash.
 
 zecwear lets you keep an eye on a Zcash wallet from your wrist without
 putting any spending power on your phone or watch. The phone app imports
@@ -14,8 +14,10 @@ notification when ZEC arrives.
 > and a Tile with a hidden-by-default balance, the time of the last sync,
 > a refresh button and a few colour themes. The phone sets how long a
 > shown balance stays visible (default 10 seconds). A watch-face
-> complication shows how fresh the data is as a ring, never an amount. Notifications
-> are not written yet.
+> complication shows how fresh the data is as a ring, never an amount,
+> and the watch notifies when a payment arrives, without the amount
+> unless you turn it on. Two optional zecwear watch faces, a digital one
+> and an analog one, show that ring by default.
 
 ## Try it
 
@@ -36,20 +38,39 @@ Testnet only (TAZ). Bug reports and feedback are welcome in the
 
 ## Screenshots
 
-Watch app on the Wear OS emulator, testnet wallet:
+Wear OS emulator, testnet wallet:
 
 <p>
-  <img src="docs/images/watch-hidden.png" width="180" alt="Watch screen with the balance hidden: Tap to show balance, Updated 1 min ago, Synced at block 4702046, Refresh button">
-  <img src="docs/images/watch-balance.png" width="180" alt="Watch screen after a tap: Spendable 0.0132 TAZ, Updated 1 min ago, Synced at block 4702046">
-  <img src="docs/images/watch-theme-shielded.png" width="180" alt="The same screen in the Shielded theme, dark blue with a teal button">
-  <img src="docs/images/watch-theme-paper.png" width="180" alt="The same screen in the Paper theme, light cream with a dark button">
+  <img src="docs/images/watch-tile.png" width="180" alt="zecwear Tile in the Amber theme: ring mark and name, balance card showing four dots and TAZ with Tap to show balance, green dot with the last update time, Refresh button, and a freshness ring along the edge">
+  <img src="docs/images/watch-complication.png" width="180" alt="Watch face with the zecwear complication: a nearly full freshness ring with TAZ in the middle, no amount">
+  <img src="docs/images/watch-face-ring.png" width="180" alt="zecwear Ring watch face: digital time and date inside a full yellow freshness ring along the edge, TAZ at the top and an amber dot at twelve o'clock">
+  <img src="docs/images/watch-face-ledger.png" width="180" alt="zecwear Ledger watch face: analog hands, yellow quarter ticks, the date at the top, an amber dot at twelve o'clock and a nearly full freshness ring with TAZ at the bottom">
+  <img src="docs/images/watch-hidden.png" width="180" alt="Watch app in the Amber theme with the balance hidden: Tap to show balance, Updated 6 min ago, Synced at block 4715547, Refresh button">
+  <img src="docs/images/watch-balance.png" width="180" alt="Watch app after a tap: Spendable 0.0132 TAZ, Updated 6 min ago, Synced at block 4715547">
+  <img src="docs/images/watch-theme-shielded.png" width="180" alt="The watch app in the Shielded theme, dark blue with a teal button">
+  <img src="docs/images/watch-theme-paper.png" width="180" alt="The watch app in the Paper theme, light cream with a dark button">
 </p>
 
-- The balance stays hidden until you tap the screen.
+- The balance stays hidden until you tap it, on the Tile and in the app,
+  and hides again after a time you choose on the phone.
 - After a tap you see the spendable balance, how old the data is, and the
   block the phone has synced to. Refresh asks the phone to sync now.
-- Data older than two hours is marked "Out of date".
-- Tap the theme name to switch between colour themes.
+- The ring on the Tile and the complication empties as the data ages.
+  Data older than two hours is marked "Out of date".
+- The complication never shows an amount, because a watch face cannot
+  hide what it shows.
+- Tap the theme name in the app to switch between colour themes.
+
+On a square watch (emulator, before the phone has sent any data), the
+app and the Tile keep their layout, and the watch faces keep their round
+design with empty corners. Until the first sync the ring stays empty and
+shows "--":
+
+<p>
+  <img src="docs/images/square-tile.png" width="180" alt="zecwear Tile on a square screen before the first sync: ring mark and name, Waiting for phone, Refresh button">
+  <img src="docs/images/square-app.png" width="180" alt="Watch app on a square screen before the first sync: Waiting for phone, Refresh button, Theme: Amber">
+  <img src="docs/images/square-face-ring.png" width="180" alt="zecwear Ring watch face on a square screen before the first sync: time and date inside an empty grey ring with -- at the top">
+</p>
 
 ## Why view-only
 
@@ -73,6 +94,7 @@ transactions of the account. Treat it as sensitive.
 | `:shared` | Plain Kotlin data model and Data Layer protocol. No Zcash SDK. |
 | `:app` | Phone app: UFVK import, view-only sync, background sync, sender. |
 | `:wear` | Watch app: Tile, Complication, notifications, receiver. No Zcash SDK. |
+| `:watchface-ring`, `:watchface-ledger` | Optional watch faces in Watch Face Format: XML and images only, no code. Each is its own APK and shows the zecwear complication. |
 
 Phone and watch apps share the application id `io.github.acxxcxx.zecwear`
 so the Wearable Data Layer can pair them.

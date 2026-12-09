@@ -26,6 +26,7 @@ class SummaryCodecTest {
         networkHeight = 4_699_941,
         updatedAtEpochSec = 1_796_491_843,
         recent = recent,
+        incomingCount = 3,
     )
 
     private fun roundTrip(original: WalletSummary) {
@@ -54,8 +55,31 @@ class SummaryCodecTest {
             val encoded = SummaryCodec.encode(summary(recent = fullRecent.take(count)))
             assertEquals(SummaryCodec.sizeFor(count), encoded.size, "size for $count transactions")
         }
-        assertEquals(43, SummaryCodec.sizeFor(0))
+        assertEquals(51, SummaryCodec.sizeFor(0))
+        assertEquals(43, SummaryCodec.sizeFor(0, version = 1))
         assertEquals(17, SummaryCodec.sizeFor(1) - SummaryCodec.sizeFor(0))
+    }
+
+    @Test
+    fun readsVersionOneWithoutIncomingCount() {
+        // Version 1 is version 2 without the incoming count after updatedAtEpochSec.
+        val v2 = SummaryCodec.encode(summary())
+        val countAt = 2 + 5 * Long.SIZE_BYTES
+        val v1 = v2.copyOfRange(0, countAt) + v2.copyOfRange(countAt + Long.SIZE_BYTES, v2.size)
+        v1[0] = 1
+        assertEquals(DecodeResult.Ok(summary().copy(incomingCount = null)), SummaryCodec.decode(v1))
+    }
+
+    @Test
+    fun roundTripsUnknownIncomingCount() = roundTrip(summary().copy(incomingCount = null))
+
+    @Test
+    fun rejectsNegativeIncomingCount() {
+        val bytes = SummaryCodec.encode(summary())
+        val countAt = 2 + 5 * Long.SIZE_BYTES
+        bytes[countAt] = -1 // sign bit set, below the -1 "unknown" marker
+        bytes[countAt + Long.SIZE_BYTES - 1] = 0
+        assertIs<DecodeResult.Malformed>(SummaryCodec.decode(bytes))
     }
 
     @Test
@@ -65,8 +89,8 @@ class SummaryCodecTest {
 
     @Test
     fun reportsNewerSchema() {
-        val bytes = SummaryCodec.encode(summary()).also { it[0] = 2 }
-        assertEquals(DecodeResult.UnsupportedVersion(2), SummaryCodec.decode(bytes))
+        val bytes = SummaryCodec.encode(summary()).also { it[0] = 3 }
+        assertEquals(DecodeResult.UnsupportedVersion(3), SummaryCodec.decode(bytes))
     }
 
     @Test

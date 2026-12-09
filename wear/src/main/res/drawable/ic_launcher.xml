@@ -1,14 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Placeholder icon: a plain ring. To be replaced with a real design before release. -->
+<!-- zecwear mark: an open yellow ring with an amber dot in the gap, on a dark disc. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
   android:width="48dp"
   android:height="48dp"
   android:viewportWidth="48"
   android:viewportHeight="48">
   <path
-    android:fillColor="#FF37474F"
+    android:fillColor="#FF1B1B1B"
     android:pathData="M24,2a22,22 0,1 1,0 44a22,22 0,1 1,0 -44z" />
   <path
-    android:fillColor="#FFFFC107"
-    android:pathData="M24,10a14,14 0,1 1,0 28a14,14 0,1 1,0 -28zM24,16a8,8 0,1 0,0 16a8,8 0,1 0,0 -16z" />
+    android:strokeColor="#FFFFC23A"
+    android:strokeWidth="5"
+    android:strokeLineCap="round"
+    android:pathData="M32.03,12.53A14,14 0,1 1,15.97 12.53" />
+  <path
+    android:fillColor="#FFF08C00"
+    android:pathData="M24,7.5a2.5,2.5 0,1 1,0 5a2.5,2.5 0,1 1,0 -5z" />
 </vector>

@@ -69,6 +69,7 @@ class MainActivity : ComponentActivity() {
                                 onImport = viewModel::import,
                                 onSyncNow = viewModel::syncNow,
                                 onRevealSeconds = settingsStore::selectRevealSeconds,
+                                onShowAmount = settingsStore::setShowAmountInNotification,
                             ),
                     )
                 }
@@ -82,6 +83,7 @@ private class WalletActions(
     val onImport: (String, String) -> Unit,
     val onSyncNow: () -> Unit,
     val onRevealSeconds: (Int) -> Unit,
+    val onShowAmount: (Boolean) -> Unit,
 )
 
 @Composable
@@ -107,7 +109,7 @@ private fun WalletScreen(
 
             is UiState.Watching -> {
                 Watching(state, actions.onSyncNow)
-                WatchSettingsCard(watchSettings.revealSeconds, actions.onRevealSeconds)
+                WatchSettingsCard(watchSettings, actions.onRevealSeconds, actions.onShowAmount)
             }
 
             is UiState.Failed -> {
@@ -223,7 +225,7 @@ private fun WatchingPreview() {
                     server = "testnet.zec.rocks:443",
                 ),
             watchSettings = WatchSettings(),
-            actions = WalletActions(onImport = { _, _ -> }, onSyncNow = {}, onRevealSeconds = {}),
+            actions = WalletActions(onImport = { _, _ -> }, onSyncNow = {}, onRevealSeconds = {}, onShowAmount = {}),
         )
     }
 }

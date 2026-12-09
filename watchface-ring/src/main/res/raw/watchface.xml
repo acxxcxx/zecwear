@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  zecwear Ring: a digital watch face built around the zecwear mark. The ring along the edge is
+  the zecwear data freshness complication: full right after the phone synced, empty two hours
+  later. It never shows an amount. The amber dot at twelve o'clock completes the mark.
+-->
+<WatchFace width="450" height="450">
+  <Metadata key="CLOCK_TYPE" value="DIGITAL" />
+  <Metadata key="PREVIEW_TIME" value="10:08:32" />
+  <Scene backgroundColor="#FF000000">
+
+    <!-- Freshness ring (zecwear complication by default). -->
+    <ComplicationSlot x="0" y="0" width="450" height="450" slotId="0"
+      displayName="slot_freshness" supportedTypes="RANGED_VALUE EMPTY">
+      <BoundingArc centerX="225" centerY="225" width="450" height="450" thickness="44"
+        startAngle="15" endAngle="345" isRoundEdge="TRUE" />
+      <DefaultProviderPolicy defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY"
+        primaryProvider="io.github.acxxcxx.zecwear/io.github.acxxcxx.zecwear.wear.complication.ZecwearComplicationService"
+        primaryProviderType="RANGED_VALUE" />
+      <Complication type="RANGED_VALUE">
+        <PartDraw x="20" y="20" width="410" height="410">
+          <Arc centerX="205" centerY="205" width="410" height="410" startAngle="15" endAngle="345">
+            <Stroke color="#FF2A2A2A" thickness="14" cap="ROUND" />
+          </Arc>
+        </PartDraw>
+        <PartDraw x="20" y="20" width="410" height="410">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <Arc centerX="205" centerY="205" width="410" height="410" startAngle="15" endAngle="345">
+            <Stroke color="#FFFFC23A" thickness="14" cap="ROUND" />
+            <Transform target="endAngle" value="15 + ((clamp([COMPLICATION.RANGED_VALUE_VALUE], [COMPLICATION.RANGED_VALUE_MIN], [COMPLICATION.RANGED_VALUE_MAX]) - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN])) * 330" />
+          </Arc>
+        </PartDraw>
+        <PartText x="125" y="52" width="200" height="40">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <Text align="CENTER" ellipsis="TRUE">
+            <Font family="SYNC_TO_DEVICE" size="26" weight="MEDIUM" color="#FFF08C00">
+              <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+            </Font>
+          </Text>
+        </PartText>
+      </Complication>
+    </ComplicationSlot>
+
+    <!-- The dot of the zecwear mark. -->
+    <PartDraw x="215" y="10" width="20" height="20">
+      <Variant mode="AMBIENT" target="alpha" value="120" />
+      <Ellipse x="0" y="0" width="20" height="20">
+        <Fill color="#FFF08C00" />
+      </Ellipse>
+    </PartDraw>
+
+    <DigitalClock x="0" y="0" width="450" height="450">
+      <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER"
+        x="0" y="165" width="450" height="120" alpha="255">
+        <Variant mode="AMBIENT" target="alpha" value="0" />
+        <Font family="SYNC_TO_DEVICE" size="124" weight="MEDIUM" color="#FFFFFFFF" />
+      </TimeText>
+      <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER"
+        x="0" y="165" width="450" height="120" alpha="0">
+        <Variant mode="AMBIENT" target="alpha" value="255" />
+        <Font family="SYNC_TO_DEVICE" size="124" weight="THIN" color="#FFFFFFFF" />
+      </TimeText>
+    </DigitalClock>
+
+    <!-- A free slot under the time, the date by default. -->
+    <ComplicationSlot x="115" y="298" width="220" height="56" slotId="1"
+      displayName="slot_bottom" supportedTypes="SHORT_TEXT EMPTY">
+      <BoundingRoundBox x="0" y="0" width="220" height="56" cornerRadius="28" />
+      <DefaultProviderPolicy defaultSystemProvider="DAY_AND_DATE"
+        defaultSystemProviderType="SHORT_TEXT" />
+      <Complication type="SHORT_TEXT">
+        <PartText x="0" y="0" width="220" height="56">
+          <Text align="CENTER" ellipsis="TRUE">
+            <Font family="SYNC_TO_DEVICE" size="30" color="#FFB8B8B8">
+              <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+            </Font>
+          </Text>
+        </PartText>
+      </Complication>
+    </ComplicationSlot>
+  </Scene>
+</WatchFace>

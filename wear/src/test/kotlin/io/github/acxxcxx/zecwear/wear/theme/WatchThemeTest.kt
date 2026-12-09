@@ -5,8 +5,13 @@ import org.junit.Test
 
 class WatchThemeTest {
     @Test
-    fun `default theme is the yellow Zcash theme`() {
-        assertEquals(WatchTheme.ZCASH, WatchTheme.DEFAULT)
+    fun `default theme is the yellow Amber theme`() {
+        assertEquals(WatchTheme.AMBER, WatchTheme.DEFAULT)
+    }
+
+    @Test
+    fun `the renamed Amber theme keeps the id stored by earlier versions`() {
+        assertEquals(WatchTheme.AMBER, WatchTheme.fromId("zcash"))
     }
 
     @Test

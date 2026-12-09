@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="app_name">zecwear</string>
-  <string name="tagline">Watch-only Zcash companion for Wear OS</string>
+  <string name="tagline">Watch-only Wear OS companion for Zcash</string>
   <string name="testnet">Testnet</string>
   <string name="ok">OK</string>
 
@@ -40,6 +40,8 @@
   <string name="watch_settings_title">Watch</string>
   <string name="reveal_label">Hide the balance again after</string>
   <string name="reveal_seconds">%1$d s</string>
+  <string name="notification_amount_label">Show the amount in watch notifications</string>
+  <string name="notification_amount_note">Off by default: a notification can appear on the watch face where others may see it. When on, the amount appears only when the watch can tell exactly which payment arrived.</string>
   <string name="reveal_note">Applies to the watch app and the Tile. The balance on the watch is always hidden until you tap it.</string>
 
   <string name="roadmap_title">Roadmap</string>
@@ -48,8 +50,6 @@
   <string name="stage_planned">Planned</string>
   <string name="coming_soon_note">Not available yet. Follow progress on the project page.</string>
 
-  <string name="feature_notifications">Payment notifications</string>
-  <string name="feature_notifications_body">A quiet notification on the watch when ZEC arrives. Amounts are hidden by default.</string>
   <string name="feature_privacy">Privacy settings</string>
   <string name="feature_privacy_body">A clear explanation of what a viewing key reveals, and one button to erase all wallet data from the phone and the watch.</string>
   <string name="feature_server">Choose your server</string>

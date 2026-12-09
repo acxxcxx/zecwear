@@ -3,6 +3,7 @@
   <string name="app_name">zecwear</string>
   <string name="waiting_for_phone">Waiting for phone</string>
   <string name="tap_to_show">Tap to show balance</string>
+  <string name="tile_masked">•••• %1$s</string>
   <string name="pending_amount">+%1$s %2$s pending</string>
   <string name="synced_at">Synced · %1$d</string>
   <plurals name="blocks_behind">
@@ -18,7 +19,7 @@
   <string name="tile_refresh_failed">Failed</string>
   <string name="refresh_failed">Refresh failed</string>
   <string name="theme_name">Theme: %1$s</string>
-  <string name="theme_zcash">Zcash</string>
+  <string name="theme_amber">Amber</string>
   <string name="theme_midnight">Midnight</string>
   <string name="theme_shielded">Shielded</string>
   <string name="theme_paper">Paper</string>
@@ -45,4 +46,12 @@
   <string name="complication_description_fresh">zecwear: phone data is up to date</string>
   <string name="complication_description_stale">zecwear: phone data is out of date</string>
   <string name="complication_description_no_data">zecwear: waiting for the phone</string>
+  <!-- Incoming payment notification: no amount unless the user turned it on on the phone. -->
+  <string name="notification_channel">Incoming payments</string>
+  <plurals name="incoming_payments">
+    <item quantity="one">Incoming payment</item>
+    <item quantity="other">%1$d incoming payments</item>
+  </plurals>
+  <string name="incoming_amount">+%1$s %2$s</string>
+  <string name="incoming_open_app">Tap to open zecwear</string>
 </resources>

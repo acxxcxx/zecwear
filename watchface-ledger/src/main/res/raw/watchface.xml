@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  zecwear Ledger: an analog watch face. The amber dot at twelve o'clock is the dot of the zecwear
+  mark; the small ring at the bottom is the zecwear data freshness complication (full right after
+  the phone synced, empty two hours later). It never shows an amount.
+-->
+<WatchFace width="450" height="450">
+  <Metadata key="CLOCK_TYPE" value="ANALOG" />
+  <Metadata key="PREVIEW_TIME" value="10:08:32" />
+  <Scene backgroundColor="#FF000000">
+
+    <!-- Hour ticks; the quarter ticks are yellow. -->
+    <PartDraw x="0" y="0" width="450" height="450">
+      <Variant mode="AMBIENT" target="alpha" value="140" />
+      <Line startX="331.0" startY="41.4" endX="324.0" endY="53.5">
+        <Stroke color="#FFB8B8B8" thickness="5" cap="ROUND" />
+      </Line>
+      <Line startX="408.6" startY="119.0" endX="396.5" endY="126.0">
+        <Stroke color="#FFB8B8B8" thickness="5" cap="ROUND" />
+      </Line>
+      <Line startX="437.0" startY="225.0" endX="413.0" endY="225.0">
+        <Stroke color="#FFFFC23A" thickness="8" cap="ROUND" />
+      </Line>
+      <Line startX="408.6" startY="331.0" endX="396.5" endY="324.0">
+        <Stroke color="#FFB8B8B8" thickness="5" cap="ROUND" />
+      </Line>
+      <Line startX="331.0" startY="408.6" endX="324.0" endY="396.5">
+        <Stroke color="#FFB8B8B8" thickness="5" cap="ROUND" />
+      </Line>
+      <Line startX="225.0" startY="437.0" endX="225.0" endY="413.0">
+        <Stroke color="#FFFFC23A" thickness="8" cap="ROUND" />
+      </Line>
+      <Line startX="119.0" startY="408.6" endX="126.0" endY="396.5">
+        <Stroke color="#FFB8B8B8" thickness="5" cap="ROUND" />
+      </Line>
+      <Line startX="41.4" startY="331.0" endX="53.5" endY="324.0">
+        <Stroke color="#FFB8B8B8" thickness="5" cap="ROUND" />
+      </Line>
+      <Line startX="13.0" startY="225.0" endX="37.0" endY="225.0">
+        <Stroke color="#FFFFC23A" thickness="8" cap="ROUND" />
+      </Line>
+      <Line startX="41.4" startY="119.0" endX="53.5" endY="126.0">
+        <Stroke color="#FFB8B8B8" thickness="5" cap="ROUND" />
+      </Line>
+      <Line startX="119.0" startY="41.4" endX="126.0" endY="53.5">
+        <Stroke color="#FFB8B8B8" thickness="5" cap="ROUND" />
+      </Line>
+    </PartDraw>
+
+    <!-- The dot of the zecwear mark at twelve o'clock. -->
+    <PartDraw x="215" y="12" width="20" height="20">
+      <Ellipse x="0" y="0" width="20" height="20">
+        <Fill color="#FFF08C00" />
+      </Ellipse>
+    </PartDraw>
+
+    <!-- A free slot at the top, the date by default. -->
+    <ComplicationSlot x="140" y="92" width="170" height="52" slotId="1"
+      displayName="slot_top" supportedTypes="SHORT_TEXT EMPTY">
+      <BoundingRoundBox x="0" y="0" width="170" height="52" cornerRadius="26" />
+      <DefaultProviderPolicy defaultSystemProvider="DAY_AND_DATE"
+        defaultSystemProviderType="SHORT_TEXT" />
+      <Complication type="SHORT_TEXT">
+        <PartText x="0" y="0" width="170" height="52">
+          <Text align="CENTER" ellipsis="TRUE">
+            <Font family="SYNC_TO_DEVICE" size="28" color="#FFB8B8B8">
+              <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+            </Font>
+          </Text>
+        </PartText>
+      </Complication>
+    </ComplicationSlot>
+
+    <!-- Freshness ring (zecwear complication by default). -->
+    <ComplicationSlot x="170" y="262" width="110" height="110" slotId="0"
+      displayName="slot_freshness" supportedTypes="RANGED_VALUE EMPTY">
+      <BoundingOval x="0" y="0" width="110" height="110" />
+      <DefaultProviderPolicy defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY"
+        primaryProvider="io.github.acxxcxx.zecwear/io.github.acxxcxx.zecwear.wear.complication.ZecwearComplicationService"
+        primaryProviderType="RANGED_VALUE" />
+      <Complication type="RANGED_VALUE">
+        <PartDraw x="8" y="8" width="94" height="94">
+          <Arc centerX="47" centerY="47" width="94" height="94" startAngle="-150" endAngle="150">
+            <Stroke color="#FF2A2A2A" thickness="9" cap="ROUND" />
+          </Arc>
+        </PartDraw>
+        <PartDraw x="8" y="8" width="94" height="94">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <Arc centerX="47" centerY="47" width="94" height="94" startAngle="-150" endAngle="150">
+            <Stroke color="#FFFFC23A" thickness="9" cap="ROUND" />
+            <Transform target="endAngle" value="-150 + ((clamp([COMPLICATION.RANGED_VALUE_VALUE], [COMPLICATION.RANGED_VALUE_MIN], [COMPLICATION.RANGED_VALUE_MAX]) - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN])) * 300" />
+          </Arc>
+        </PartDraw>
+        <PartText x="10" y="36" width="90" height="38">
+          <Text align="CENTER" ellipsis="TRUE">
+            <Font family="SYNC_TO_DEVICE" size="24" weight="MEDIUM" color="#FFFFFFFF">
+              <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+            </Font>
+          </Text>
+        </PartText>
+      </Complication>
+    </ComplicationSlot>
+
+    <AnalogClock x="0" y="0" width="450" height="450">
+      <HourHand resource="hand_hour" x="213" y="95" width="24" height="150"
+        pivotX="0.5" pivotY="0.8667" tintColor="#FFFFC23A" />
+      <MinuteHand resource="hand_minute" x="217" y="35" width="16" height="210"
+        pivotX="0.5" pivotY="0.9048" tintColor="#FFFFFFFF" />
+      <SecondHand resource="hand_second" x="221" y="25" width="8" height="230"
+        pivotX="0.5" pivotY="0.8696" tintColor="#FFF08C00">
+        <Variant mode="AMBIENT" target="alpha" value="0" />
+        <Sweep frequency="15" />
+      </SecondHand>
+    </AnalogClock>
+
+    <!-- Centre cap. -->
+    <PartDraw x="217" y="217" width="16" height="16">
+      <Ellipse x="0" y="0" width="16" height="16">
+        <Fill color="#FFF08C00" />
+      </Ellipse>
+      <Ellipse x="5" y="5" width="6" height="6">
+        <Fill color="#FF000000" />
+      </Ellipse>
+    </PartDraw>
+  </Scene>
+</WatchFace>

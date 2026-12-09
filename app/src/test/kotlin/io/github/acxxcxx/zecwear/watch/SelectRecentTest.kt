@@ -45,4 +45,23 @@ class SelectRecentTest {
     fun `no transactions gives an empty list`() {
         assertEquals(emptyList(), selectRecent(emptyList()))
     }
+
+    @Test
+    fun `incoming count leaves out outgoing and expired transactions`() {
+        val rows =
+            listOf(
+                row(100),
+                row(null),
+                row(200, direction = TxDirection.OUTGOING),
+                row(null, expired = true),
+                row(300),
+            )
+        assertEquals(3L, countIncoming(rows))
+        assertEquals(0L, countIncoming(emptyList()))
+    }
+
+    @Test
+    fun `incoming count is not capped like the recent list`() {
+        assertEquals(20L, countIncoming((1L..20L).map { row(it) }))
+    }
 }

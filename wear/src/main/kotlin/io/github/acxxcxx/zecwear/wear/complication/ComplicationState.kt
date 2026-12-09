@@ -24,6 +24,21 @@ sealed interface ComplicationState {
     ) : ComplicationState
 }
 
+/**
+ * The text written inside the ring: the network unit, or [NO_DATA_LABEL] before the first summary.
+ * Never empty: the system rejects a ranged-value complication with no text, title or image, and
+ * the provider process would crash on every update.
+ */
+fun ComplicationState.label(): String =
+    when (this) {
+        ComplicationState.NoData -> NO_DATA_LABEL
+        is ComplicationState.Stale -> unit
+        is ComplicationState.Fresh -> unit
+    }
+
+/** Shown before the phone has sent anything; reads as "nothing yet", never as an amount. */
+const val NO_DATA_LABEL: String = "--"
+
 /** Upper end of the ring: full means "just synced", empty means out of date. */
 const val FRESHNESS_RANGE_SEC: Long = STALE_AFTER_SEC
 

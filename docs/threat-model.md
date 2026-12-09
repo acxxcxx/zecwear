@@ -12,6 +12,10 @@ the watch over the Wearable Data Layer.
 | Synced wallet data | Balances and transaction history derived from the UFVK. |
 | Watch summary | Balances, sync heights and up to five recent transactions, copied to the watch. |
 
+The zecwear watch faces are Watch Face Format packages: XML and images, no code. They cannot
+read the summary; they only draw what the zecwear complication provides, which is the data
+freshness and the network unit, never an amount.
+
 zecwear never handles a seed phrase or a spending key.
 
 ## Viewing key storage (phone)
@@ -60,6 +64,8 @@ codec in `:shared` and holds only:
 
 - network, spendable and pending balance in zatoshi;
 - scanned height, chain tip height and the time of the snapshot;
+- the number of incoming transactions the phone knows for the account
+  (schema version 2), so the watch can notice a new payment;
 - up to five recent transactions: direction, amount, mined height.
 
 No key, address, memo or transaction id can be encoded; a unit test
@@ -85,10 +91,20 @@ Where the summary is kept:
   network unit inside. It shows no number at all, so nothing on it can be
   mistaken for an amount. A unit test fails if its state gains an amount
   field.
+- When the incoming count goes up, the watch shows an "incoming payment"
+  notification. It has no amount unless the user turns on "Show the
+  amount in watch notifications" on the phone (off by default). Even
+  then the amount appears only when the watch can tell exactly which
+  payment arrived, and the public version of the notification, used
+  where content is hidden, never has one. The count identifies no
+  transaction: it reveals how many payments the account has received,
+  which the recent list already partly shows.
 
 The phone also publishes `/zecwear/v1/settings` when the user changes a
-watch setting. It is always two bytes: a schema version and the reveal
-time in seconds (3 to 120). It holds no wallet data.
+watch setting. It is always three bytes: a schema version, the reveal
+time in seconds (3 to 120) and a flags byte whose only defined bit
+allows the amount in notifications. Unknown bits are rejected. It holds
+no wallet data.
 
 The watch can send `/zecwear/v1/refresh` with an empty body. The phone
 answers by asking for one background sync; repeated requests collapse

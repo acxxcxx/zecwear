@@ -25,6 +25,12 @@ fun selectRecent(rows: List<TxRow>): List<RecentTx> =
         .map { RecentTx(it.direction, it.amount, it.minedHeight) }
         .toList()
 
+/**
+ * How many incoming transactions the account has, expired ones left out. The watch notifies when
+ * this goes up between two summaries; the count names no transaction.
+ */
+fun countIncoming(rows: List<TxRow>): Long = rows.count { it.direction == TxDirection.INCOMING && !it.expired }.toLong()
+
 /** Maps an SDK transaction to a [TxRow]; the id, addresses and memos are dropped here. */
 fun TransactionOverview.toTxRow(): TxRow =
     TxRow(
@@ -47,6 +53,7 @@ suspend fun Synchronizer.watchSummary(nowEpochSec: Long): WalletSummary? {
     val scanned = fullyScannedHeight.value
     val tip = networkHeight.value
     if (balance == null || scanned == null || tip == null) return null
+    val rows = allTransactions.first().map { it.toTxRow() }
     return WalletSummary(
         network = if (network == ZcashNetwork.Mainnet) WalletNetwork.MAINNET else WalletNetwork.TESTNET,
         spendable = balance.spendable,
@@ -54,6 +61,7 @@ suspend fun Synchronizer.watchSummary(nowEpochSec: Long): WalletSummary? {
         syncHeight = scanned.value,
         networkHeight = tip.value,
         updatedAtEpochSec = nowEpochSec,
-        recent = selectRecent(allTransactions.first().map { it.toTxRow() }),
+        recent = selectRecent(rows),
+        incomingCount = countIncoming(rows),
     )
 }
